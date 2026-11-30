@@ -1,11 +1,11 @@
 /* The current version of jison-lex uses the first match rule, not the longest match rule.  
 npx jison-lex firstmatch-vs-longestmatch.jison -o firstmatch-vs-longestmatch.js
-Open a node REPL loop and ...
-fmvslm = require("./firstmatch-vs-longestmatch.js").lexer
-fmvslm.setInput('abc')
-lookahead = fmvslm.lex() // 'ab'
-lookahead = fmvslm.lex() // 'c'
-lookahead = fmvslm.lex() // '1'
+Open a node REPL loop and issue the following commands:
+    fmvslm = require("./firstmatch-vs-longestmatch.js").lexer
+    fmvslm.setInput('abc')
+    lookahead = fmvslm.lex() // 'ab'
+    lookahead = fmvslm.lex() // 'c'
+    lookahead = fmvslm.lex() // '1'
 */
 %%
 \s+                  /* skip whitespace */;
