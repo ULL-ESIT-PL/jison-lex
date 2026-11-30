@@ -1,11 +1,12 @@
-// npx jison firstmatch-vs-longestmatch.jison -o minus.js
-// ./use_minus.js 'abc'
-
-// From the docs:
-// The lexer will use the first rule that matches the input string unless you use %options flex, 
-// in which case it will use the rule with the longest match.
-// looks false to me
-%options flex
+/* The current version of jison-lex uses the first match rule, not the longest match rule.  
+npx jison-lex firstmatch-vs-longestmatch.jison -o firstmatch-vs-longestmatch.js
+Open a node REPL loop and ...
+fmvslm = require("./firstmatch-vs-longestmatch.js").lexer
+fmvslm.setInput('abc')
+lookahead = fmvslm.lex() // 'ab'
+lookahead = fmvslm.lex() // 'c'
+lookahead = fmvslm.lex() // '1'
+*/
 %%
 \s+                  /* skip whitespace */;
-ab|abc|abcde|abcd|c|d|e|cd|de|cde  { console.log(yytext); }
+ab|abc|abcde|abcd|c|d|e|cd|de|cde  { return yytext; }

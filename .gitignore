@@ -6,3 +6,4 @@ node_modules/
 *.orig
 examples/example.js
 tmp/
+examples/firstmatch-vs-longestmatch.js
