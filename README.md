@@ -456,7 +456,7 @@ The current version of jison-lex uses the first match rule, not the longest matc
 
 ## Active State Stack
 
-See [examples/active-states/action-example.l](examples/active-states/action-example.l) for an example of how to use active states in a lexer.
+See [examples/active-states/](examples/active-states/) folder for an example of how to use active states in a lexer.
 
 ## Author
 
