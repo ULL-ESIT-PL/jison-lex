@@ -449,6 +449,10 @@ See folder [examples/manual-lexer](examples/manual-lexer) for an example of a ha
 
 See folder [examples/more/](examples/more/) for an example demonstrating the use of some of the lexer methods and attributes, such as the use of `this`, the methods `input()`, and `more()`, the attributes `matched` and `_input`.
 
+## Longest match vs first match
+
+See [examples/firstmatch-vs-longestmatch.l](examples/firstmatch-vs-longestmatch.l).
+The current version of jison-lex uses the first match rule, not the longest match rule. The example illustrates this behavior and how to compile and test it.
 
 ## Author
 
