@@ -46,7 +46,7 @@ La diferencia principal es **dónde y cómo trabajas**, no necesariamente el mod
 
 Ambos admiten instrucciones y agentes personalizados, pero conviene comprobar **qué configuración carga cada interfaz**. La disponibilidad de modelos, funciones y sincronización también depende de la versión, el plan y las políticas.
 
-Para tu caso, usaría **VS Code para explorar y revisar código visualmente**, y **CLI para estudiar sesiones y experimentar con automatización**. Tu `guía de CLI` recoge las opciones de la versión que has consultado.
+Para tu caso, usaría **VS Code para explorar y revisar código visualmente**, y **CLI para estudiar sesiones y experimentar con automatización**. Tu [guía de CLI](./copilot-cli-guide.md) recoge las opciones de la versión que has consultado.
 
 Fuentes: 
 - [Copilot CLI](https://docs.github.com/en/copilot/concepts/copilot-surfaces/copilot-cli), 
