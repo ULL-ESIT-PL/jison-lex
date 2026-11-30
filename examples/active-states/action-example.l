@@ -8,7 +8,7 @@
 //     lookahead = ael.lex() // 'ID'
 //     lookahead = ael.lex() 
 //       // Current stack: [ 'INITIAL', 'STRING' ]
-//       // 'STRING_TEXT'
+//       // 'STRING'
 //     > lookahead = ael.next()
 //       // Leaving: STRING
 //       // false
@@ -27,7 +27,7 @@
                             this.popState(); 
                         }
 
-<STRING>[^"\\]+         { return 'STRING_TEXT'; }
+<STRING>[^"\\]+         { return 'STRING'; }
 
 "/*"                    { this.begin('COMMENT'); }
 <COMMENT>"*/"           { this.popState(); }
