@@ -17,27 +17,27 @@
 
 %%
 
-'"'                     %{ 
+'"'                     { 
                             this.begin('STRING'); 
                             console.log("Current stack:", this.conditionStack); // ['INITIAL', 'STRING']
-                        %}
+                        }
 
-<STRING>'"'             %{ 
+<STRING>'"'             { 
                             console.log("Leaving:", this.topState()); // 'STRING'
                             this.popState(); 
-                        %}
+                        }
 
-<STRING>[^"\\]+         %{ return 'STRING_TEXT'; %}
+<STRING>[^"\\]+         { return 'STRING_TEXT'; }
 
-"/*"                    %{ this.begin('COMMENT'); %}
-<COMMENT>"*/"           %{ this.popState(); %}
-<COMMENT>.|\n           %{ /* ignore */ %}
+"/*"                    { this.begin('COMMENT'); }
+<COMMENT>"*/"           { this.popState(); }
+<COMMENT>.|\n           { /* ignore */ }
 
-\s+                     %{ /* ignore whitespace */ %}
-[a-zA-Z]+               %{ 
+\s+                     { /* ignore whitespace */ }
+[a-zA-Z]+               { 
                             // Check whether we are in the initial state
                             if (this.topState() === 'INITIAL') {
                                 return 'ID';
                             }
-                        %}
-<<EOF>>                 %{ return 'EOF'; %}
+                        }
+<<EOF>>                 { return 'EOF'; }
