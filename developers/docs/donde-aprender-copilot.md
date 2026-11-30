@@ -52,3 +52,71 @@ Fuentes:
 - [Copilot CLI](https://docs.github.com/en/copilot/concepts/copilot-surfaces/copilot-cli), 
 - [conexión con VS Code](https://docs.github.com/en/copilot/how-tos/copilot-cli/use-copilot-cli/connecting-vs-code) y 
 - [gestión de sesiones en VS Code](https://code.visualstudio.com/docs/agents/run/sessions/manage-sessions).
+
+
+## Pregunta 3
+Comentas que debo usar **CLI para estudiar sesiones y experimentar con automatización**. ¿Podrías elaborar un poco más?
+
+## Respuesta 3 (GH copilot)
+
+Lo concretaré con ejercicios de sesión y automatización, distinguiendo lo que aporta la CLI de lo que también puedes hacer en VS Code.
+
+
+Sí. Matizaría mi recomendación: **VS Code también permite estudiar sesiones**; la ventaja de la CLI es que expone comandos y facilita incorporarlos a scripts.
+
+### 1. Experimentar con una sesión
+
+En la terminal, dentro del proyecto:
+
+```bash
+copilot --name "Aprender sesiones"
+```
+
+Una vez dentro, puedes pedirle que explique `@index.js` y después probar:
+
+```text
+/session info
+/session files
+/session checkpoints
+```
+
+El primero muestra el identificador y datos de la sesión; el segundo, archivos auxiliares de la sesión, **no los archivos del proyecto**. Los checkpoints pueden estar vacíos si aún no se ha compactado el contexto.
+
+Tras salir, `copilot --resume` abre un selector para continuarla. También puedes probar `/fork` para crear una copia de la conversación y explorar otra idea.
+
+### 2. Examinar los archivos locales
+
+La CLI guarda por defecto sus sesiones bajo `~/.copilot/session-state/` y utiliza una base SQLite para búsquedas entre sesiones. Puedes empezar por ver los nombres, sin modificar nada:
+
+```bash
+ls -la ~/.copilot/session-state/
+```
+
+Usa el identificador mostrado por `/session info` para localizar tu sesión. Es mejor tratar estos archivos como **datos internos**: consultar y exportar mediante la CLI antes que editarlos directamente.
+
+Dentro de la sesión, `/share file` exporta la conversación a Markdown. Revísala antes de compartirla: puede contener código y resultados de herramientas.
+
+### 3. Consultar el historial
+
+Dentro de la CLI puedes probar:
+
+```text
+/chronicle search lexer
+/chronicle tips
+```
+
+El primero busca un tema en sesiones anteriores; el segundo propone consejos basados en tu uso. Al consultar el historial, Copilot puede enviar datos relevantes de esas sesiones al modelo.
+
+### 4. Automatizar una consulta
+
+El modo `-p` ejecuta una petición y termina, por lo que puede usarse desde scripts:
+
+```bash
+copilot -p 'Resume la responsabilidad de @index.js en cinco puntos. No modifiques archivos.' -s
+```
+
+`-s` reduce la salida a la respuesta. A partir de ahí podrías capturarla o redirigirla, teniendo presente que una respuesta del modelo **no sustituye a una prueba automática**.
+
+En automatizaciones, concede solo los permisos necesarios: evita `--allow-all-tools` como opción predeterminada. Las instrucciones en el prompt, como «no modifiques archivos», no sustituyen a los controles de permisos.
+
+**Para profundizar:** [sesiones de CLI](https://docs.github.com/en/copilot/how-tos/copilot-cli/use-copilot-cli/chronicle) y [uso programático](https://docs.github.com/en/copilot/how-tos/copilot-cli/automate-copilot-cli/run-cli-programmatically). Las opciones pueden variar con la versión; `copilot --help` y `/help` muestran las disponibles en tu instalación.
