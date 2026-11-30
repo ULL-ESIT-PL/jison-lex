@@ -72,7 +72,9 @@ En la terminal, dentro del proyecto:
 copilot --name "Aprender sesiones"
 ```
 
-Una vez dentro, puedes pedirle que explique `@index.js` y después probar:
+La opción `--name` crea una sesión con un nombre descriptivo. 
+
+Una vez dentro, puedes pedirle que explique `@index.js` (El `@` indica que es un archivo del proyecto) y después probar:
 
 ```text
 /session info
