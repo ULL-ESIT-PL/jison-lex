@@ -48,4 +48,7 @@ Ambos admiten instrucciones y agentes personalizados, pero conviene comprobar **
 
 Para tu caso, usaría **VS Code para explorar y revisar código visualmente**, y **CLI para estudiar sesiones y experimentar con automatización**. Tu `guía de CLI` recoge las opciones de la versión que has consultado.
 
-Fuentes: [Copilot CLI](https://docs.github.com/en/copilot/concepts/copilot-surfaces/copilot-cli), [conexión con VS Code](https://docs.github.com/en/copilot/how-tos/copilot-cli/use-copilot-cli/connecting-vs-code) y [gestión de sesiones en VS Code](https://code.visualstudio.com/docs/agents/run/sessions/manage-sessions).
+Fuentes: 
+- [Copilot CLI](https://docs.github.com/en/copilot/concepts/copilot-surfaces/copilot-cli), 
+- [conexión con VS Code](https://docs.github.com/en/copilot/how-tos/copilot-cli/use-copilot-cli/connecting-vs-code) y 
+- [gestión de sesiones en VS Code](https://code.visualstudio.com/docs/agents/run/sessions/manage-sessions).
