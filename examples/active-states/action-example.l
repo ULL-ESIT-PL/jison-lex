@@ -36,8 +36,8 @@
 \s+                     { /* ignore whitespace */ }
 [a-zA-Z]+               { 
                             // Check whether we are in the initial state
-                            if (this.topState() === 'INITIAL') {
+                            //if (this.topState() === 'INITIAL') {
                                 return 'ID';
-                            }
+                            //}
                         }
 <<EOF>>                 { return 'EOF'; }
