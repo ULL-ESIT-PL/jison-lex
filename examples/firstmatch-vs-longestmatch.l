@@ -10,5 +10,5 @@ The current version of jison-lex uses the first match rule, not the longest matc
     lookahead = fmvslm.lex() // '1'
 */
 %%
-\s+                  /* skip whitespace */;
+\s+                                /* skip whitespace */;
 ab|abc|abcde|abcd|c|d|e|cd|de|cde  { return yytext; }
