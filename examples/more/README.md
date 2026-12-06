@@ -120,7 +120,7 @@ You should see the following output:
 This example demonstrates the following points:
 
 1. Inside an action you can access the lexer object via `this`
-2. Use the `this.input()` method to get the next incoming character from the input stream. Here is the implementation of the `input()` method in the [generated lexer](examples/more/lexer.js#37):
+2. Use the `this.input()` method to get the next incoming character from the input stream. Here is the implementation of the `input()` method in the [generated lexer](/examples/more/lexer.js#37):
 
    ```js
    { // File `lexer.js` within the generated lexer
