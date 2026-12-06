@@ -47,7 +47,7 @@ The lexical specification at file
     console.log(JSON.stringify(results, null, 2));
     ```
 
- Notice how we set the `ranges` option inside the driver `lexer.options.ranges = true;` to enable range tracking.
+ Notice how we set the `ranges` option inside the driver `lexer.options.ranges = true;` to enable `range` tracking. See the `range` attribute inside the `loc` in the output below
 
 This example demonstrates 
 the use of some of the lexer methods and attributes, such as the use of 
