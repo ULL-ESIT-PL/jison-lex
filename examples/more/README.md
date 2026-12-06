@@ -47,7 +47,9 @@ The lexical specification at file
     console.log(JSON.stringify(results, null, 2));
     ```
 
-demonstrate 
+ Notice how we set the `ranges` option inside the driver `lexer.options.ranges = true;` to enable range tracking.
+
+This example demonstrates 
 the use of some of the lexer methods and attributes, such as the use of 
 `this`, the methods `input()`, and `more()`, the attributes `matched` and `_input`.
 
@@ -147,6 +149,8 @@ This example demonstrates the following points:
      }
    }
    ```
+
+   The `matched` attribute contains the entire matched text so far, including any text matched in previous calls to `more()`. The `_input` attribute contains the remaining input that has not yet been processed by the lexer.
 3. Use the `more()` method to indicate that the next matched text should be appended to the current `yytext` instead of replacing it. This method changes the behavior of the lexer so that it appends the next matched text to the current `yytext` instead of replacing it. This is achieved by setting the internal property `this._more` to `true`. 
 
    ```js
@@ -171,5 +175,3 @@ This example demonstrates the following points:
         ...
         }
     ```
-4. The `matched` attribute contains the entire matched text so far, including any text matched in previous calls to `more()`. The `_input` attribute contains the remaining input that has not yet been processed by the lexer.
-5. Notice how we set the `ranges` option inside the driver `lexer.options.ranges = true;` to enable range tracking.
