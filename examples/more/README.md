@@ -2,6 +2,24 @@
 
 The lexical specification at file 
 - [examples/more/more.l](./more.l) 
+
+  ```js
+  %%
+  x             { return 'X'; }
+  y             { return 'Y'; }
+  \"[^"]*       {  
+                   if(yytext.charAt(yyleng-1) == '\\') { 
+                     this.more(); 
+                   } else {
+                      yytext += this.input(); // swallow end quote
+                      return "STRING";
+                   }
+                 } 
+  .              return 'INVALID';
+  $              return 'EOF';
+  
+  %%
+  ```
 - and the driver [examples/more/main.cjs](examples/more/main.cjs) 
 
     ```js
