@@ -157,7 +157,7 @@ This example demonstrates the following points:
      }
    }
    ```
-   and if we go to the `next` method of the generated lexer, we can see:
+   and if we go to the [next](/examples/more/lexer.js#L215) method of the generated lexer, we can see:
    ```js
    next:function () {
         if (this.done) { return this.EOF; }
