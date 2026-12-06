@@ -42,7 +42,8 @@ npx jison-lex examples/more/more.l -t commonjs -o examples/more/lexer.js
 and run the driver [examples/more/main.cjs](examples/more/main.cjs) with the command:
 
 ```
-node main.cjs 'x"he\nl\"lo"x'```
+node main.cjs 'x"he\nl\"lo"x'
+```
 You should see the following output:
 
 ```json
