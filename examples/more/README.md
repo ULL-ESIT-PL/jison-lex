@@ -147,7 +147,7 @@ This example demonstrates the following points:
      }
    }
    ```
-3. Use the `more()` method to indicate that the next matched text should be appended to the current `yytext` instead of replacing it.
+3. Use the `more()` method to indicate that the next matched text should be appended to the current `yytext` instead of replacing it. This method changes the behavior of the lexer so that it appends the next matched text to the current `yytext` instead of replacing it. This is achieved by setting the internal property `this._more` to `true`. 
 
    ```js
    { // File `lexer.js` within the generated lexer
