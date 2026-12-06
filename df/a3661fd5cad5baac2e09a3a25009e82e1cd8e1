@@ -1,0 +1,28 @@
+.github/copilot-instructions.md
+  s_895c69459e21e0::t_f6d26360a744c8 1-62
+developers/docs/git-ai.md
+  h_a580421f60d2d7 1-19
+examples/more/README.md
+  h_a580421f60d2d7 45-46
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "dfa3661fd5cad5baac2e09a3a25009e82e1cd8e1",
+  "prompts": {},
+  "humans": {
+    "h_a580421f60d2d7": {
+      "author": "Casiano Rodriguez-Leon <crguezl@ull.edu.es>"
+    }
+  },
+  "sessions": {
+    "s_895c69459e21e0": {
+      "agent_id": {
+        "tool": "github-copilot-cli",
+        "id": "47ec7d05-c717-446b-a562-65c6daf4c7d9",
+        "model": "gpt-5.6-luna"
+      },
+      "human_author": "Casiano Rodriguez-Leon <crguezl@ull.edu.es>"
+    }
+  }
+}
