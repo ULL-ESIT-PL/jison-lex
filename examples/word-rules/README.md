@@ -42,7 +42,7 @@ function consumeTokens() {
 
 lexer.setInput(input);
 console.log(`lexer options.flex = ${lexer.options.flex}`);
-console.log(JSON.stringify(consumeTokens(false), null, 0));
+console.log(JSON.stringify(consumeTokens(), null, 0));
 ```
 
 Compile the lexer with the command:
