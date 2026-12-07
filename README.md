@@ -451,8 +451,8 @@ See folder [examples/more/](examples/more/) for an example demonstrating the use
 
 ## Longest match vs first match
 
-See [examples/firstmatch-vs-longestmatch.l](examples/firstmatch-vs-longestmatch.l).
-The current version of jison-lex uses the first match rule, not the longest match rule. The example illustrates this behavior and how to compile and test it.
+See folder [/examples/firstmatch-vs-longestmatch](/examples/firstmatch-vs-longestmatch).
+The lexer `options.flex` property can be used to enable or disable flex matching mode: whether the lexer should use the first match or the longest match rule.
 
 ## Active State Stack
 
