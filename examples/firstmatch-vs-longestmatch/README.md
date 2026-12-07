@@ -1,4 +1,4 @@
-# First March versus Longest Match
+# First Match versus Longest Match: The lexer option `flex`
 This example demonstrates the difference between first match and longest match. 
 The lexer is defined in [lexer.l](lexer.l). Compile with:
 
