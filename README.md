@@ -458,6 +458,8 @@ The lexer `options.flex` property can be used to enable or disable flex matching
 
 See [examples/active-states/](examples/active-states/) folder for an example of how to use active states in a lexer.
 
+## Word Boundaries
+
 ## Author
 
 [Zach Carter](https://github.com/zaach) <hi@znc.dev>
