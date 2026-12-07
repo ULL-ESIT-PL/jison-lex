@@ -2,7 +2,7 @@
 // then run `node examples/more/main.cjs` 
 const { lexer, lex } = require("./lexer.js");
 const input = process.argv[2] || '12'; // jison-lex has a strange behavior with words. This is why we are using the semicolon as a separator. 
-lexer.options.flex = false; // Enable flex mode
+lexer.options.flex = false; // Disable flex mode
 
 function consumeTokens() {
 
