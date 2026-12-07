@@ -451,7 +451,8 @@ See folder [examples/more/](examples/more/) for an example demonstrating the use
 
 ## Longest match vs first match
 
-See folder [/examples/firstmatch-vs-longestmatch](/examples/firstmatch-vs-longestmatch).
+See folder [/examples/firstmatch-vs-longestmatch](/examples/firstmatch-vs-longestmatch) for an example 
+on how to use the *flex* matching mode.
 The lexer `options.flex` property can be used to enable or disable flex matching mode: whether the lexer should use the first match or the longest match rule.
 
 ## Active State Stack
