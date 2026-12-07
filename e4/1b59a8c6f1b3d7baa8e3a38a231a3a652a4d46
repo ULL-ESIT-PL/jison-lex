@@ -1,0 +1,14 @@
+examples/word-rules/README.md
+  h_a580421f60d2d7 3-5,9,29,35
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "e41b59a8c6f1b3d7baa8e3a38a231a3a652a4d46",
+  "prompts": {},
+  "humans": {
+    "h_a580421f60d2d7": {
+      "author": "Casiano Rodriguez-Leon <crguezl@ull.edu.es>"
+    }
+  }
+}
