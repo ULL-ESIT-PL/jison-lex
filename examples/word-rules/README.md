@@ -1,6 +1,6 @@
 # Word rules always use the Longest Match
 
-This example demonstrates that for "word rules" (those in wich the pattern matches `/\w+/) 
+This example demonstrates that for "word rules" (those in wich the pattern matches `/\w+/`) 
 the longest match is always used. This is because the generated lexer appends a word boundary `\b` to the end of each "word rule" in the grammar. 
 
 The lexer is defined in [lexer.l](lexer.l). Compile with:

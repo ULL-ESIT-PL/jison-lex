@@ -457,6 +457,7 @@ The lexer `options.flex` property can be used to enable or disable flex matching
 
 ## Word Rules and Word Boundaries
 
+A "Word Rule" is a rule whose pattern matches `/\w+/`.
 The generated lexer appends a word boundary `\b` to the end of each "word rule" in the grammar. This is to ensure that the lexer does not match substrings of longer words. For example, if you have a rule for the word "cat", it will not match "caterpillar" because of the word boundary. Therefore, when matching "word rules", the lexer will always match the longest possible word, even if the lexer `options.flex` property is set to `false`. See the example in folder [examples/word-rules/](examples/word-rules/) for a demonstration of this behavior.
 
 
