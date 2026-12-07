@@ -508,7 +508,7 @@ Then open `http://localhost:8080/docs` in your browser.
 ### See also
 
 - See [DEVELOPMENT.md](DEVELOPMENT.md) for instructions on how to publish the package and test it during development.
--  Folder[developers](developers)
+-  Folder [developers](developers)
   
 
 ## license
