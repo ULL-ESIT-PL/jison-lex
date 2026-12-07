@@ -1,0 +1,23 @@
+examples/word-rules/main.cjs
+  h_a580421f60d2d7 1-22
+README.md
+  h_a580421f60d2d7 462,464-465
+  h_a580421f60d2d7 463
+examples/word-rules/README.md
+  h_a580421f60d2d7 1-42
+examples/word-rules/lexer.l
+  h_a580421f60d2d7 1-5
+examples/word-rules/lexer.js
+  h_a580421f60d2d7 1-345
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "9fc94b1ab8cbdd4dd50c14505e5bc648fec6aed9",
+  "prompts": {},
+  "humans": {
+    "h_a580421f60d2d7": {
+      "author": "Casiano Rodriguez-Leon <crguezl@ull.edu.es>"
+    }
+  }
+}
