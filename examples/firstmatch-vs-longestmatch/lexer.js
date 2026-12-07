@@ -328,12 +328,16 @@ var YYSTATE=YY_START;
 switch($avoiding_name_collisions) {
 case 0:/* skip whitespace */;
 break;
-case 1: return yy_.yytext.toUpperCase(); 
+case 1: return 'ONE'; 
+break;
+case 2: return 'TWO'; 
+break;
+case 3: return 'ONE_TWO'; 
 break;
 }
 },
-rules: [/^(?:\s+)/,/^(?:ab|abc|abcde|abcd|c|d|e|cd|de|cde\b)/],
-conditions: {"INITIAL":{"rules":[0,1],"inclusive":true}}
+rules: [/^(?:\s+)/,/^(?:1;)/,/^(?:2;)/,/^(?:1;2;)/],
+conditions: {"INITIAL":{"rules":[0,1,2,3],"inclusive":true}}
 });
 return lexer;
 })();

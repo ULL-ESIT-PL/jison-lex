@@ -3,13 +3,17 @@ The current version of jison-lex uses the first match rule, not the longest matc
 - compile the lexer with the following command:
   npx jison-lex lexer.jison -o lexer.js
 - Open a node REPL loop and issue the following commands:
-    fmvslm = require("./lexer.js").lexer
-    fmvslm.setInput('abc')
-    lookahead = fmvslm.lex() // 'AB'
-    lookahead = fmvslm.lex() // 'C'
-    lookahead = fmvslm.lex() // '1' (EOF)
-    lookahead === fmvslm.EOF // true
+    lexer = require("./lexer.js").lexer
+    lexer.options.flex = true; // Enable flex mode
+    lexer.setInput('1;2;')
+    while ((lh = lexer.next()) !== lexer.EOF) console.log(lh); // ONE_TWO
+    lexer = require("./lexer.js").lexer
+    lexer.options.flex = false; // Disable flex mode
+    while ((lh = lexer.next()) !== lexer.EOF) console.log(lh); // ONE\nTWO
 */
 %%
-\s+                                /* skip whitespace */;
-ab|abc|abcde|abcd|c|d|e|cd|de|cde  { return yytext.toUpperCase(); }
+\s+                 /* skip whitespace */;
+"1;"                { return 'ONE'; }
+"2;"                { return 'TWO'; }
+
+"1;2;"              { return 'ONE_TWO'; }
