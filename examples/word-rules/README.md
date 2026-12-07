@@ -29,7 +29,6 @@ const input = process.argv[2] || '12'; // jison-lex has a strange behavior with 
 lexer.options.flex = false; // Disable flex mode
 
 function consumeTokens() {
-
     const results = [];
     while ((token = lex()) !== lexer.EOF) {
         results.push({
