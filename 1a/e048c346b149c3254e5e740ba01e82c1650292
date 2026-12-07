@@ -1,0 +1,16 @@
+examples/word-rules/main.cjs
+  h_a580421f60d2d7 5
+examples/word-rules/README.md
+  h_a580421f60d2d7 31
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "1ae048c346b149c3254e5e740ba01e82c1650292",
+  "prompts": {},
+  "humans": {
+    "h_a580421f60d2d7": {
+      "author": "Casiano Rodriguez-Leon <crguezl@ull.edu.es>"
+    }
+  }
+}
