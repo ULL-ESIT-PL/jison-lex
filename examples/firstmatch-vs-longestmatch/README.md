@@ -6,6 +6,17 @@ The lexer is defined in [lexer.l](lexer.l). Compile with:
 npx jison-lex examples/firstmatch-vs-longestmatch/lexer.l -t commonjs -o examples/firstmatch-vs-longestmatch/lexer.js
 ```
 
+Follow the contents of the lexer file:
+
+```js
+%%
+\s+                 /* skip whitespace */;
+"1;"                { return 'ONE'; }
+"2;"                { return 'TWO'; }
+
+"1;2;"              { return 'ONE_TWO'; }
+```
+
 ## REPL loop
 
 The property `lexer.options.flex` can be set to `true` or `false` to enable or disable flex matching mode.
