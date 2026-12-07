@@ -1,14 +1,15 @@
 /* This example illustrates the current behavior of @ull-esit-pl/jison-lex when dealing with multiple possible matches. 
 The current version of jison-lex uses the first match rule, not the longest match rule.  
 - compile the lexer with the following command:
-  npx jison-lex firstmatch-vs-longestmatch.jison -o firstmatch-vs-longestmatch.js
+  npx jison-lex lexer.jison -o lexer.js
 - Open a node REPL loop and issue the following commands:
-    fmvslm = require("./firstmatch-vs-longestmatch.js").lexer
+    fmvslm = require("./lexer.js").lexer
     fmvslm.setInput('abc')
-    lookahead = fmvslm.lex() // 'ab'
-    lookahead = fmvslm.lex() // 'c'
-    lookahead = fmvslm.lex() // '1'
+    lookahead = fmvslm.lex() // 'AB'
+    lookahead = fmvslm.lex() // 'C'
+    lookahead = fmvslm.lex() // '1' (EOF)
+    lookahead === fmvslm.EOF // true
 */
 %%
 \s+                                /* skip whitespace */;
-ab|abc|abcde|abcd|c|d|e|cd|de|cde  { return yytext; }
+ab|abc|abcde|abcd|c|d|e|cd|de|cde  { return yytext.toUpperCase(); }
