@@ -1,0 +1,14 @@
+examples/firstmatch-vs-longestmatch/README.md
+  h_a580421f60d2d7 11-12,28-56
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "067de7a75ed9b761891fc679d743488602c62393",
+  "prompts": {},
+  "humans": {
+    "h_a580421f60d2d7": {
+      "author": "Casiano Rodriguez-Leon <crguezl@ull.edu.es>"
+    }
+  }
+}
