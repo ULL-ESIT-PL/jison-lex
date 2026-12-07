@@ -1,0 +1,20 @@
+examples/firstmatch-vs-longestmatch/main.cjs
+  h_a580421f60d2d7 4,7-8,10-11,19-21,24-30
+  h_a580421f60d2d7 12-17
+examples/firstmatch-vs-longestmatch/lexer.l
+  h_a580421f60d2d7 6-12,16-19
+  h_a580421f60d2d7 15
+examples/firstmatch-vs-longestmatch/lexer.js
+  h_a580421f60d2d7 331-335,339-340
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "20820b73eca5a0f30b8a7d82070bab2d43be0936",
+  "prompts": {},
+  "humans": {
+    "h_a580421f60d2d7": {
+      "author": "Casiano Rodriguez-Leon <crguezl@ull.edu.es>"
+    }
+  }
+}
