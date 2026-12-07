@@ -17,7 +17,7 @@ Follow the contents of the lexer file:
 "1;2;"              { return 'ONE_TWO'; }
 ```
 
-## REPL loop
+## Example of use in a REPL loop
 
 The property `lexer.options.flex` can be set to `true` or `false` to enable or disable flex matching mode.
 
@@ -38,7 +38,7 @@ alternatively:
     while ((lh = lexer.next()) !== lexer.EOF) console.log(lh); // ONE\nTWO
 ```
 
-## Driver 
+## Example of use in the driver main.cjs
 
 The driver is defined in [main.cjs](main.cjs). Compile the lexer with the command:
 
