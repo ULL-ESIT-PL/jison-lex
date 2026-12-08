@@ -1,0 +1,17 @@
+developers/docs/git-ai/copilot-hooks.md
+  h_a580421f60d2d7 1-96
+.gitignore
+  h_a580421f60d2d7 11
+  h_a580421f60d2d7 10
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "d030c256a2dc6e999552f88b5e79868a9925ba2c",
+  "prompts": {},
+  "humans": {
+    "h_a580421f60d2d7": {
+      "author": "Casiano Rodriguez-Leon <crguezl@ull.edu.es>"
+    }
+  }
+}
