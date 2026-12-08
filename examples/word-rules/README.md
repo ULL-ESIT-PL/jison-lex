@@ -20,6 +20,15 @@ Follow the contents of the lexer file:
 ```
 
 `"1"` and `"2"` are "word rules" because they match `/\w+/`. The rule `"12"` is also a "word rule" because it matches `/\w+/`.
+Jison-lex will append a word boundary `\b` to the end of each of these rules, so the generated lexer will effectively be:
+
+```js
+%%
+\s+                 /* skip whitespace */;
+"1\b"                { return 'ONE'; }
+"2\b"                { return 'TWO'; }
+"12\b"               { return 'ONE_TWO'; }
+```
 
 ## Example of use in the driver main.cjs
 
