@@ -19,6 +19,8 @@ Follow the contents of the lexer file:
 "12"               { return 'ONE_TWO'; }
 ```
 
+`"1"` and `"2"` are "word rules" because they match `/\w+/`. The rule `"12"` is also a "word rule" because it matches `/\w+/`.
+
 ## Example of use in the driver main.cjs
 
 The driver is defined in [main.cjs](main.cjs). The code is as follows:
