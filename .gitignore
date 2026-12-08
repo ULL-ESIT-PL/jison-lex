@@ -8,3 +8,4 @@ examples/example.js
 tmp/
 examples/firstmatch-vs-longestmatch.js
 examples/active-states/action-example.js
+.DS_Store
