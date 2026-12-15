@@ -43,10 +43,9 @@ as described above and add TypeScript to your project if needed:
 npm install --save-dev typescript
 ```
 
-The GitHub command above installs `master`, and the registry command installs
-the published version. The declarations described here must first be merged
-or published there. To try the `ts` branch before that happens, use
-`npm install github:ull-esit-pl/jison-lex#ts`.
+The GitHub command above installs `master`, which includes these declarations.
+The registry command installs the published version, which may not include them
+until a new release is published.
 
 ### Using the package API
 
