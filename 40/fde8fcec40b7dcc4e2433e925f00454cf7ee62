@@ -1,0 +1,25 @@
+tests/types/runtime.cjs
+  s_5e66d7ca9aa558::t_1bc05859e0e3cf 1-43
+developers/docs/ts-support.md
+  s_5e66d7ca9aa558::t_6ab6ada48c43ea 235-253
+tests/types/run.js
+  s_5e66d7ca9aa558::t_1bc05859e0e3cf 13-15,70,75-76,102-106,113
+tests/types/generated.mts
+  s_5e66d7ca9aa558::t_1bc05859e0e3cf 2,15-26,29
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "40fde8fcec40b7dcc4e2433e925f00454cf7ee62",
+  "prompts": {},
+  "sessions": {
+    "s_5e66d7ca9aa558": {
+      "agent_id": {
+        "tool": "github-copilot-cli",
+        "id": "ef3f0c6a-9e44-4a61-9dd6-4511f97a3025",
+        "model": "unknown"
+      },
+      "human_author": "Casiano Rodriguez-Leon <crguezl@ull.edu.es>"
+    }
+  }
+}
