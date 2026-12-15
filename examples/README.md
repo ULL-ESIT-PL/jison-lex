@@ -13,12 +13,6 @@ This directory contains examples demonstrating different ways to use jison-lex i
 
 ## Examples Overview
 
-### TypeScript (`ts/`)
-
-Complete Node.js examples cover the package API and generated lexers with
-declarations in both CommonJS and ESM. See [ts/README.md](./ts/README.md)
-for generation, compilation, and execution.
-
 ### 1. **Node.js / CommonJS** (`main.cjs`)
 Simple Node.js example using the default CommonJS module format.
 
@@ -113,6 +107,12 @@ npx http-server -p 8000
 ```
 
 **Documentation:** See [ecma-generated-module/README.md](./ecma-generated-module/README.md)
+
+### 5. TypeScript (`ts/`)
+
+Complete Node.js examples cover the package API and generated lexers with
+declarations in both CommonJS and ESM. See [ts/README.md](./ts/README.md)
+for generation, compilation, and execution.
 
 ---
 
