@@ -20,6 +20,8 @@ const location: RegExpLexer.Location | undefined = lexer.yylloc;
 const count: number | undefined = lexer.yy.count;
 const generated: string = lexer.generateESModule();
 const source: string = RegExpLexer.generate(grammar, { 2: "NUMBER" });
+const declaration: string = RegExpLexer.generateTypes(grammar);
+const instanceDeclaration: string = lexer.generateTypes();
 const rule: RegExp = lexer.rules[0];
 const conditionRules: number[] = lexer.conditions.COMMENT.rules;
 lexer.begin("COMMENT");
@@ -32,4 +34,4 @@ lexer.setInput("12", { count: "zero" });
 // @ts-expect-error semantic actions do not guarantee a string token
 const invalid: string = lexer.lex();
 
-void [token, next, text, location, count, generated, source, rule, conditionRules, invalid];
+void [token, next, text, location, count, generated, source, declaration, instanceDeclaration, rule, conditionRules, invalid];

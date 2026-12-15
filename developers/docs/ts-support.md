@@ -161,8 +161,9 @@ esta fase no instala TypeScript ni afirma haberlas probado.
   al JavaScript. `-t` seguirá seleccionando el formato JavaScript; sin
   `--types` no cambiará el comportamiento actual.
 - Exigir `-o` con `--types` y mostrar un error claro si no se proporciona, para
-  evitar mezclar declaraciones y JavaScript en stdout. Queda por definir cómo
-  admitir la gramática por stdin: la CLI actual escribe en stdout en ese caso.
+  evitar mezclar declaraciones y JavaScript en stdout. Con `--types -o` se
+  admite también la gramática por stdin y se escriben ambos archivos en disco.
+  Sin `--types`, el comportamiento anterior de stdin se mantiene.
 - Definir una API programática que devuelva las declaraciones sin cambiar el
   retorno actual de `generate()`.
 - Hacer que las declaraciones de CommonJS y ESM correspondan a sus exports
@@ -196,6 +197,24 @@ interpretación del módulo. No basta con generar siempre `.d.mts` para ESM o
 archivo `.js`. Documentar las combinaciones válidas de extensión, formato y
 contexto, y definir cómo detectar o comunicar las incompatibilidades sin
 cambiar silenciosamente el formato solicitado.
+
+#### Resultado: generación de declaraciones
+
+- `--types` genera declaraciones autónomas para CommonJS y ESM. Se comprueba
+  la extensión y, para `.js`, el `type` del `package.json` más cercano. Un
+  formato incompatible, un nombre de módulo inválido, AMD o IIFE producen
+  un error antes de escribir los archivos.
+- `RegExpLexer.generateTypes(grammar, moduleType?)` y
+  `lexer.generateTypes(moduleType?)` devuelven declaraciones como cadena.
+  El formato opcional permite acompañar métodos como `generateESModule()`;
+  el llamante debe hacerlo coincidir con el JavaScript. No se modifican los
+  valores de retorno de los métodos de generación existentes.
+- Las declaraciones comparten el contrato de `lexer-types.d.ts` con la API del
+  paquete, pero incluyen una copia autónoma en cada salida. Los resultados de
+  acciones arbitrarias siguen siendo `unknown`; no se infieren propiedades o
+  exports adicionales añadidos por `moduleInclude`.
+- La suite compila consumidores NodeNext y bundler con TypeScript 5.0.4 y 7,
+  incluidos proyectos sin `jison-lex`, y ejecuta los módulos generados.
 
 ### 4. Validar como consumidor y en CI
 

@@ -635,6 +635,58 @@ exports["test real ES modules from CLI"] = function() {
     }
 };
 
+exports["test declaration generation API"] = function() {
+    var grammar = esmGrammar("esm", "customLexer");
+    var lexer = new RegExpLexer(grammar);
+    var original = JSON.stringify(grammar);
+    var declarations = RegExpLexer.generateTypes(grammar);
+    assert.equal(JSON.stringify(grammar), original);
+    assert.equal(declarations, lexer.generateTypes());
+    assert.match(declarations, /export declare const customLexer: LexerCore;/);
+    assert.match(declarations, /export declare const lex: LexerCore\["lex"\];/);
+    assert.throws(function() {
+        RegExpLexer.generateTypes(esmGrammar("amd", "lexer"));
+    }, /require moduleType/);
+    var text = "%%\n'x' return 'X';";
+    assert.match(RegExpLexer.generateTypes(text, "esm"), /export declare const lexer: LexerCore;/);
+    assert.match(new RegExpLexer(text).generateTypes("commonjs"), /export declare const lexer: LexerCore;/);
+    ["lex", "default", "x;throw Error()", "await"].forEach(function(name) {
+        assert.throws(function() {
+            RegExpLexer.generateTypes(esmGrammar("esm", name));
+        }, /Invalid lexer module name/);
+    });
+    assert.throws(function() {
+        RegExpLexer.generateTypes(esmGrammar("commonjs", "exports"));
+    }, /Invalid lexer module name/);
+    assert.match(RegExpLexer.generateTypes(esmGrammar("esm", "línea")), /const línea:/);
+};
+
+exports["test declaration generation CLI validation"] = function() {
+    var dir = fs.mkdtempSync(path.join(os.tmpdir(), "jison-lex-types-cli-"));
+    var cli = path.join(__dirname, "../cli.js");
+    var grammar = JSON.stringify(esmGrammar(undefined, "customLexer"));
+    function run(args) {
+        return execFileSync(process.execPath, [cli].concat(args), { input: grammar, encoding: "utf8", stdio: "pipe" });
+    }
+    try {
+        assert.throws(function() { run(["--types"]); }, /--types requires an output file/);
+        assert.throws(function() { run(["--types", "-t", "amd", "-o", path.join(dir, "lexer.js")]); }, /require moduleType/);
+        assert.throws(function() { run(["--types", "-t", "esm", "-o", path.join(dir, "lexer.cjs")]); }, /interpreted as commonjs/);
+        assert.throws(function() { run(["--types", "-o", path.join(dir, "lexer.mjs")]); }, /interpreted as esm/);
+        assert.throws(function() { run(["--types", "-o", path.join(dir, "lexer.txt")]); }, /requires an output ending/);
+        assert.throws(function() { run(["--types", "-t", "esm", "-o", path.join(dir, "lexer.js")]); }, /interpreted as commonjs/);
+        assert.equal(fs.existsSync(path.join(dir, "lexer.cjs")), false);
+        var output = path.join(dir, "stdin.mjs");
+        assert.equal(run(["--types", "-t", "esm", "-o", output]), "");
+        assert.ok(fs.existsSync(output));
+        assert.ok(fs.existsSync(path.join(dir, "stdin.d.mts")));
+        assertESModule(output, "customLexer");
+        assert.match(run(["-t", "esm"]), /export \{ customLexer \}/);
+    } finally {
+        fs.rmSync(dir, { recursive: true, force: true });
+    }
+};
+
 exports["test DJ lexer"] = function() {
     var dict = {
     "lex": {

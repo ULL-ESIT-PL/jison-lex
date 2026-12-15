@@ -5,5 +5,5 @@
     "module": "NodeNext",
     "moduleResolution": "NodeNext"
   },
-  "files": ["consumer.cts", "consumer.mts"]
+  "files": ["consumer.cts", "consumer.mts", "generated.cts", "generated.mts"]
 }

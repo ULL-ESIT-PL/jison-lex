@@ -5,5 +5,5 @@
     "module": "ESNext",
     "moduleResolution": "bundler"
   },
-  "files": ["bundler.ts"]
+  "files": ["bundler.ts", "generated-bundler.ts"]
 }

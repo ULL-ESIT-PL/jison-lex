@@ -1,3 +1,5 @@
+import type { LexerCore, LexerOptions } from "./lexer-types.js";
+
 declare const RegExpLexer: RegExpLexer.Constructor;
 
 declare namespace RegExpLexer {
@@ -9,21 +11,15 @@ declare namespace RegExpLexer {
             grammar: Grammar | string, input?: string, tokens?: TokenMap
         ): Lexer<Token, YY>;
         generate(grammar: Grammar | string, tokens?: TokenMap): string;
+        generateTypes(grammar: Grammar | string, moduleType?: DeclarationModuleType): string;
     }
 
     type TokenMap = Record<string, string>;
+    type DeclarationModuleType = "commonjs" | "es6" | "esm";
     type Action = string | ((this: Lexer) => unknown);
     type Rule = [string | RegExp, Action] | [string[], string | RegExp, Action];
 
-    interface Options {
-        moduleType?: string;
-        moduleName?: string;
-        ranges?: boolean;
-        flex?: boolean;
-        backtrack_lexer?: boolean;
-        "case-insensitive"?: boolean;
-        [option: string]: unknown;
-    }
+    interface Options extends LexerOptions {}
 
     interface Grammar {
         rules: Rule[];
@@ -34,57 +30,19 @@ declare namespace RegExpLexer {
         moduleInclude?: string;
     }
 
-    interface Location {
-        first_line: number;
-        first_column: number;
-        last_line: number;
-        last_column: number;
-        range?: [number, number];
-    }
+    type Location = import("./lexer-types.js").Location;
 
-    interface StartCondition {
-        rules: number[];
-        inclusive: boolean;
-    }
+    type StartCondition = import("./lexer-types.js").StartCondition;
 
-    interface Lexer<Token = unknown, YY extends object = Record<string, unknown>> {
-        EOF: number;
+    interface Lexer<Token = unknown, YY extends object = Record<string, unknown>>
+        extends LexerCore<Token, YY> {
         yy: Partial<YY>;
-        options: Options;
-        rules: RegExp[];
-        conditions: Record<string, StartCondition>;
-        yytext?: string;
-        yyleng?: number;
-        yylineno?: number;
-        yylloc?: Location;
-        match?: string;
-        matched?: string;
-        matches?: RegExpMatchArray;
-        offset?: number;
-        done?: boolean;
-        conditionStack?: string[];
-        setInput(input: string, yy?: YY): this;
-        lex(): Token | number;
-        next(): Token | number | false | undefined;
-        input(): string;
-        unput(text: string): this;
-        more(): this;
-        reject(): this | undefined;
-        less(n: number): void;
-        pastInput(): string;
-        upcomingInput(): string;
-        showPosition(): string;
-        begin(condition: string): void;
-        pushState(condition: string): void;
-        popState(): string | undefined;
-        topState(n?: number): string;
-        stateStackSize(): number;
-        parseError(message: string, hash?: unknown): void;
         generate(): string;
         generateModule(): string;
         generateCommonJSModule(): string;
         generateAMDModule(): string;
         generateESModule(): string;
+        generateTypes(moduleType?: DeclarationModuleType): string;
     }
 }
 

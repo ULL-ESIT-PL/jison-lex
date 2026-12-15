@@ -59,9 +59,53 @@ type, `lex()` returns `unknown`. Some state fields, such as `yytext` and
 `yylloc`, are optional because they are initialized by `setInput`; `yy` is
 partial because it starts empty.
 
-These declarations describe the package API, not the JavaScript lexers it
-generates. To run the package-consumer checks separately, use
-`npm run test:types`.
+To run the TypeScript consumer checks separately, use `npm run test:types`.
+
+### Declarations for generated lexers
+
+Pass `--types` to generate a standalone declaration alongside a CommonJS or
+ES module lexer:
+
+```sh
+jison-lex examples/example.l -t esm -o lexer.mjs --types
+# Produces lexer.mjs and lexer.d.mts
+```
+
+`--types` requires `-o`, including when the grammar is read from stdin. In
+that case both files are written to disk; without `--types`, existing output
+behavior is unchanged. AMD and IIFE declarations are not supported.
+
+The output extension must match the selected module format: `.mjs` for ESM,
+`.cjs` for CommonJS, or `.js` with a matching nearest `package.json` `type`
+(`module` for ESM, `commonjs` or absent for CommonJS). The corresponding
+declaration extension is `.d.mts`, `.d.cts`, or `.d.ts`, respectively.
+Incompatible formats, invalid module names and unsupported extensions produce
+an error instead of writing the files.
+
+The generated declarations export the same lexer and `lex` names as the
+JavaScript. CommonJS uses `lexer`; ESM uses the actual `moduleName` (by default
+the output filename). Token types default to `unknown`, as action code is not
+analyzed. The declarations are standalone and do not require `jison-lex` in
+the consuming project. Additional properties or exports introduced by
+`moduleInclude` cannot be inferred.
+
+The API also returns declarations as a string without changing `generate()`:
+
+```js
+const RegExpLexer = require("@ull-esit-pl/jison-lex");
+const grammar = {
+  rules: [["x", "return 'X';"]],
+  options: { moduleType: "esm", moduleName: "lexer" }
+};
+const types = RegExpLexer.generateTypes(grammar);
+const javascript = RegExpLexer.generate(grammar);
+```
+
+An instance provides `lexer.generateTypes()`. Both forms accept an optional
+module format (`"commonjs"`, `"es6"`, or `"esm"`) as the last argument,
+which is useful when generating a specific format directly:
+`lexer.generateTypes("esm")` for `lexer.generateESModule()`. The caller must
+ensure the selected format matches the generated JavaScript.
 
 ## Usage
 

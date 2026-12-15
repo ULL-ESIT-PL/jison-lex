@@ -190,6 +190,12 @@ function RegExpLexer (dict, input, tokens) {
     lexer.generateCommonJSModule = function () { return generateCommonJSModule(opts); };
     lexer.generateAMDModule = function () { return generateAMDModule(opts); };
     lexer.generateESModule = function () { return generateESModule(opts); };
+    lexer.generateTypes = function (moduleType) {
+        return generateTypesFromOpts({
+            moduleType: moduleType === undefined ? opts.moduleType : moduleType,
+            moduleName: opts.moduleName
+        });
+    };
 
     return lexer;
 }
@@ -548,6 +554,52 @@ function generate (dict, tokens) {
     return generateFromOpts(opt);
 }
 
+/**
+ * Generates standalone TypeScript declarations for a CommonJS or ESM lexer.
+ * @param {Object|string} dict - Lexer grammar
+ * @param {string} [moduleType] - Override the grammar's module format
+ * @returns {string} TypeScript declaration source
+ */
+function generateTypes (dict, moduleType) {
+    if (typeof dict === 'string') {
+        dict = lexParser.parse(dict);
+    }
+    var options = dict && dict.options || {};
+    return generateTypesFromOpts({
+        moduleType: moduleType === undefined ? options.moduleType : moduleType,
+        moduleName: options.moduleName
+    });
+}
+
+function generateTypesFromOpts (opt) {
+    var moduleType = opt.moduleType;
+    if (moduleType !== 'commonjs' && moduleType !== 'es6' && moduleType !== 'esm') {
+        throw new Error('Type declarations require moduleType commonjs, es6, or esm');
+    }
+    var moduleName = opt.moduleName || 'lexer';
+    if (typeof moduleName !== 'string' || !/^[$_\p{ID_Start}][$\u200C\u200D_\p{ID_Continue}]*$/u.test(moduleName)) {
+        throw new Error('Invalid lexer module name for type declarations: ' + String(moduleName));
+    }
+    // Validate reserved words without executing generated code.
+    var Script = require('vm').Script;
+    try {
+        new Script('"use strict"; var ' + moduleName + ';');
+    } catch (error) {
+        if (!(error instanceof SyntaxError)) throw error;
+        throw new Error('Invalid lexer module name for type declarations: ' + moduleName, {cause: error});
+    }
+    if (moduleName === 'await' || (moduleType === 'commonjs' && moduleName === 'exports') ||
+        (moduleType !== 'commonjs' && moduleName === 'lex')) {
+        throw new Error('Invalid lexer module name for type declarations: ' + moduleName);
+    }
+    var exportName = moduleType === 'commonjs' ? 'lexer' : moduleName;
+    var fs = require('fs');
+    var path = require('path');
+    return fs.readFileSync(path.join(__dirname, 'lexer-types.d.ts'), 'utf8') +
+        '\nexport declare const ' + exportName + ': LexerCore;\n' +
+        'export declare const lex: LexerCore["lex"];\n';
+}
+
 // process the grammar and build final data structures and functions
 /**
  * Processes a lexer grammar and builds the internal data structures needed for code generation.
@@ -801,6 +853,7 @@ function generateESModule(opt) {
 }
 
 RegExpLexer.generate = generate;
+RegExpLexer.generateTypes = generateTypes;
 
 module.exports = RegExpLexer;
 
