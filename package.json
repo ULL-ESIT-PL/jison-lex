@@ -30,7 +30,7 @@
     "jison-lex": "cli.js"
   },
   "engines": {
-    "node": ">=0.4"
+    "node": "^20.19.0 || ^22.13.0 || >=24"
   },
   "dependencies": {
     "commander": "^11.0.3",
