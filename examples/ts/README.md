@@ -3,13 +3,13 @@
 These examples use the current checkout of `@ull-esit-pl/jison-lex` and
 TypeScript 5.0 or later. They cover:
 
-- `api-commonjs.cts`: importing the package with `require` and narrowing an
+- [`api-commonjs.cts`](api-commonjs.cts): importing the package with `require` and narrowing an
   `unknown` token.
-- `api-esm.mts`: importing the package in ESM and supplying token and `yy`
+- [`api-esm.mts`](api-esm.mts): importing the package in ESM and supplying token and `yy`
   types.
-- `generated-commonjs.cts`: consuming a generated CommonJS lexer and its
+- [`generated-commonjs.cts`](generated-commonjs.cts): consuming a generated CommonJS lexer and its
   `.d.cts` declaration.
-- `generated-esm.mts`: consuming an ESM lexer and its `.d.mts` declaration,
+- [`generated-esm.mts`](generated-esm.mts): consuming an ESM lexer and its `.d.mts` declaration,
   with an explicit token type.
 
 ## Run
