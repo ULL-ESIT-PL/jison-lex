@@ -7,11 +7,12 @@ autocompletado, comprobación de tipos y detección temprana de errores. Es úti
 tanto para `jison-lex` como para `jison`, sin necesidad de reescribirlos en
 TypeScript ni de generar código TypeScript ejecutable.
 
-**Prioridad propuesta: media-alta.** Lo abordaría después de disponer de pruebas
-automatizadas y CI fiables, y antes de ampliar considerablemente la API.
-Primero conviene experimentar con `jison-lex`; la experiencia servirá para
-diseñar el soporte de los parsers de `jison`, que tienen sus propias API y
-acciones semánticas.
+**Prioridad propuesta: media-alta.** Ya existen pruebas automatizadas y CI,
+por lo que podemos comenzar. La primera fase reforzará ambos antes de añadir
+tipos; no es necesario esperar a migrar el ejecutor de pruebas ni a reescribir
+el proyecto en TypeScript. Primero conviene experimentar con `jison-lex`; la
+experiencia servirá para diseñar el soporte de los parsers de `jison`, que
+tienen sus propias API y acciones semánticas.
 
 ## Alcance
 
@@ -49,6 +50,17 @@ el comportamiento de los lexers existentes.
 
 ### 1. Establecer la línea base y el contrato
 
+- Ajustar la matriz de [CI](../../.github/workflows/tests.yml) al rango de
+  Node declarado en [`package.json`](../../package.json): probar al menos
+  20.19.0, 22.13.0 y 24.0.0, además de versiones recientes de esas ramas.
+  Node 18 está actualmente en CI, pero queda fuera del rango declarado; su
+  prueba adicional no implica soporte oficial. Usar `npm ci` con el lockfile
+  para obtener instalaciones reproducibles.
+- Reforzar las pruebas ESM: las pruebas actuales comprueban el texto generado
+  y eliminan los `export` antes de evaluarlo. Generar un archivo `.mjs`,
+  importarlo realmente con Node y comprobar sus exports y el funcionamiento
+  del lexer, incluido un `moduleName` personalizado. Cubrir también las
+  opciones `es6` y `esm` y la selección del formato desde la CLI.
 - Ejecutar la suite y registrar sus resultados y las versiones de Node usadas.
 - Inventariar las entradas, opciones, resultados y errores de la API pública:
   gramáticas como objetos o texto, tokens, métodos de generación, estado del
