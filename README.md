@@ -36,9 +36,22 @@ For more information see the section : https://docs.github.com/en/packages/worki
 
 ## TypeScript
 
-The package includes declarations for TypeScript 5.0 and later. Its runtime
-export remains CommonJS; it can also be imported as a default export from an
-ES module:
+The package includes declarations for TypeScript 5.0 and later. Install it
+as described above and add TypeScript to your project if needed:
+
+```sh
+npm install --save-dev typescript
+```
+
+The GitHub command above installs `master`, and the registry command installs
+the published version. The declarations described here must first be merged
+or published there. To try the `ts` branch before that happens, use
+`npm install github:ull-esit-pl/jison-lex#ts`.
+
+### Using the package API
+
+The runtime package is CommonJS. In an ES module (`example.mts` with
+`module: "NodeNext"`), import its default export:
 
 ```ts
 import RegExpLexer from "@ull-esit-pl/jison-lex";
@@ -50,44 +63,141 @@ lexer.setInput("42", { count: 0 });
 const token = lexer.lex(); // "NUMBER" | number (including the default EOF)
 ```
 
-In a CommonJS TypeScript module, use
-`import RegExpLexer = require("@ull-esit-pl/jison-lex")`. The function can
-also be called without `new`, and `RegExpLexer.Grammar` describes grammar
-objects. The generic token and `yy` types are supplied by the caller: arbitrary
-JavaScript actions are not analyzed or checked against them. Without a token
-type, `lex()` returns `unknown`. Some state fields, such as `yytext` and
-`yylloc`, are optional because they are initialized by `setInput`; `yy` is
-partial because it starts empty.
+In a CommonJS TypeScript module (`example.cts`), use `import = require`:
+
+```ts
+import RegExpLexer = require("@ull-esit-pl/jison-lex");
+
+const lexer = new RegExpLexer({
+  rules: [["[0-9]+", "return 'NUMBER';"]]
+});
+lexer.setInput("42");
+const token: unknown = lexer.lex();
+```
+
+The function can also be called without `new`, and `RegExpLexer.Grammar`
+describes grammar objects. For Node projects, use `module: "NodeNext"` and
+`moduleResolution: "NodeNext"`; the package is also tested with bundler
+resolution.
 
 To run the TypeScript consumer checks separately, use `npm run test:types`.
 
 ### Declarations for generated lexers
 
-Pass `--types` to generate a standalone declaration alongside a CommonJS or
-ES module lexer:
+For these examples, create a file named `lexer.l`:
+
+```flex
+%%
+[0-9]+    return 'NUMBER';
+\s+       /* skip whitespace */
+<<EOF>>   return 'EOF';
+```
+
+Pass `--types` to generate a standalone declaration alongside an ESM lexer:
 
 ```sh
-jison-lex examples/example.l -t esm -o lexer.mjs --types
+npx jison-lex lexer.l -t esm -o lexer.mjs --types
 # Produces lexer.mjs and lexer.d.mts
 ```
 
+For example, use it from `use-esm.mts`:
+
+```ts
+import { lexer, lex } from "./lexer.mjs";
+
+lexer.setInput("42");
+const token = lex(); // unknown
+if (token === "NUMBER") console.log(lexer.yytext);
+```
+
+Alternatively, generate CommonJS and its declaration:
+
+```sh
+npx jison-lex lexer.l -t commonjs -o lexer.cjs --types
+# Produces lexer.cjs and lexer.d.cts
+```
+
+Use it from `use-commonjs.cts`:
+
+```ts
+import { lexer, lex } from "./lexer.cjs";
+
+lexer.setInput("42");
+const token = lex(); // unknown
+if (token === "NUMBER") console.log(lexer.yytext);
+```
+
+Compile and run either example in a project with TypeScript installed:
+
+```sh
+npx tsc --module NodeNext --moduleResolution NodeNext --target ES2022 use-esm.mts use-commonjs.cts
+node use-esm.mjs
+node use-commonjs.cjs
+```
+
+Each prints `42`. The generated declarations are standalone: compiling and
+running these generated lexers does not require `jison-lex` to remain
+installed in the consuming project.
+
 `--types` requires `-o`, including when the grammar is read from stdin. In
-that case both files are written to disk; without `--types`, existing output
-behavior is unchanged. AMD and IIFE declarations are not supported.
+that case both files are written to disk:
+
+```sh
+cat lexer.l | npx jison-lex -t esm -o lexer.mjs --types
+```
+
+Without `--types`, existing output behavior is unchanged. AMD and IIFE
+declarations are not supported.
 
 The output extension must match the selected module format: `.mjs` for ESM,
 `.cjs` for CommonJS, or `.js` with a matching nearest `package.json` `type`
-(`module` for ESM, `commonjs` or absent for CommonJS). The corresponding
-declaration extension is `.d.mts`, `.d.cts`, or `.d.ts`, respectively.
+(`module` for ESM, `commonjs` or absent for CommonJS):
+
+| JavaScript output | Declaration |
+| --- | --- |
+| `lexer.mjs` | `lexer.d.mts` |
+| `lexer.cjs` | `lexer.d.cts` |
+| `lexer.js` | `lexer.d.ts` |
+
 Incompatible formats, invalid module names and unsupported extensions produce
-an error instead of writing the files.
+an error instead of writing the files. Select the format with `-t`: the
+extension alone does not select it.
 
 The generated declarations export the same lexer and `lex` names as the
 JavaScript. CommonJS uses `lexer`; ESM uses the actual `moduleName` (by default
-the output filename). Token types default to `unknown`, as action code is not
-analyzed. The declarations are standalone and do not require `jison-lex` in
-the consuming project. Additional properties or exports introduced by
+the output filename). Additional properties or exports introduced by
 `moduleInclude` cannot be inferred.
+
+### Token and context types
+
+Semantic actions are arbitrary JavaScript and are not analyzed. Consequently,
+`lex()` on a generated lexer returns `unknown`, rather than an inferred token
+union. If you know the contract of your actions, you can assert a more specific
+type and use the lexer's method:
+
+```ts
+import { lexer } from "./lexer.mjs";
+import type { LexerCore } from "./lexer.mjs";
+
+const typed = lexer as LexerCore<"NUMBER" | "EOF">;
+typed.setInput("42");
+const token = typed.lex(); // "NUMBER" | "EOF" | number
+```
+
+The number includes the built-in EOF value. The assertion is the caller's
+responsibility and does not check the actions at runtime; it does not change
+the type of the separately exported `lex` function. A second generic parameter
+can describe `yy`, for example `LexerCore<"NUMBER", { count: number }>`.
+`next()` may also return `false` for a rule that skips input or `undefined`
+when an error is delegated.
+
+The same limitation applies to the package API's optional token and `yy`
+generics. Without a token type, `lex()` returns `unknown`. State fields such
+as `yytext` and `yylloc` are optional because they are initialized by
+`setInput`; `yy` is partial and, by default, is absent on a generated lexer
+until input is initialized.
+
+### Generating declarations from the API
 
 The API also returns declarations as a string without changing `generate()`:
 
@@ -121,6 +231,7 @@ Options:
                                  "js" - IIFE standalone (global variable)
                                  "amd" - AMD/RequireJS modules
                                  "es6" (or "esm") - ES6 Modules (import/export)
+   --types                       Generate a TypeScript declaration (requires -o)
    --version                     print version and exit
 ```
 

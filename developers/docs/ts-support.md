@@ -259,6 +259,13 @@ cambiar silenciosamente el formato solicitado.
   generados: sus exports, resultados y acciones semánticas no son idénticos a
   los de un lexer. Reutilizar conceptos o tipos solo si los contratos coinciden.
 
+#### Resultado: documentación de jison-lex
+
+El [README](../../README.md#typescript) documenta la instalación, el consumo
+de la API y de lexers generados en CommonJS y ESM, `--types`, las extensiones,
+la API de generación y los límites de inferencia. El diseño de declaraciones
+para `jison` y sus parsers queda pendiente.
+
 ## Criterios de aceptación
 
 - Los consumidores TypeScript pueden utilizar la API del paquete instalado sin
