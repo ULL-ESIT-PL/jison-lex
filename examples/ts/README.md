@@ -55,7 +55,7 @@ OPERATOR: +
 NUMBER: 3
 ```
 
-The generated JavaScript and declarations are ignored by Git and can be
+The generated JavaScript and declarations are ignored by Git (see [`.gitignore`](.gitignore)) and can be
 regenerated with the commands above. The `.mts` and `.cts` source files
 compile to `.mjs` and `.cjs`, respectively.
 
