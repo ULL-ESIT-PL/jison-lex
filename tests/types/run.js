@@ -4,13 +4,14 @@ var path = require("path");
 var execFileSync = require("child_process").execFileSync;
 
 var root = path.resolve(__dirname, "../..");
-var dir = fs.mkdtempSync(path.join(os.tmpdir(), "jison-lex-types-"));
-var standalone = fs.mkdtempSync(path.join(os.tmpdir(), "jison-lex-standalone-"));
 var npm = process.env.npm_execpath;
 
 if (!npm) {
     throw new Error("Run these tests with npm run test:types");
 }
+
+var dir = fs.mkdtempSync(path.join(os.tmpdir(), "jison-lex-types-"));
+var standalone = fs.mkdtempSync(path.join(os.tmpdir(), "jison-lex-standalone-"));
 
 try {
     var pack = JSON.parse(execFileSync(process.execPath, [
@@ -66,12 +67,13 @@ try {
     fs.writeFileSync(path.join(dir, "instance.cjs"), instance.generateCommonJSModule());
     fs.writeFileSync(path.join(dir, "instance.d.cts"), instance.generateTypes("commonjs"));
 
-    ["generated.cts", "generated.mts", "generated-bundler.ts",
+    ["generated.cts", "generated.mts", "generated-bundler.ts", "runtime.cjs",
         "generated-cjs.cjs", "generated-cjs.d.cts", "generated-esm.mjs",
         "generated-esm.d.mts", "stdin.mjs", "stdin.d.mts", "api.mjs", "api.d.mts",
         "LexerCore.mjs", "LexerCore.d.mts", "instance.cjs", "instance.d.cts",
         "commonjs", "esm"].forEach(function(file) {
-            fs.cpSync(path.join(dir, file), path.join(standalone, file), { recursive: true });
+            var source = file === "runtime.cjs" ? path.join(__dirname, file) : path.join(dir, file);
+            fs.cpSync(source, path.join(standalone, file), { recursive: true });
         });
     fs.writeFileSync(path.join(standalone, "tsconfig.node.json"), JSON.stringify({
         compilerOptions: { strict: true, noEmit: true, module: "NodeNext", moduleResolution: "NodeNext" },
@@ -97,35 +99,18 @@ try {
         });
     });
 
-    var runtime = [
+    execFileSync(process.execPath, [path.join(standalone, "runtime.cjs")], {
+        cwd: standalone, stdio: "inherit"
+    });
+
+    var packageRuntime = [
         "const assert = require('node:assert/strict');",
         "const Lexer = require('@ull-esit-pl/jison-lex');",
         "const lexer = new Lexer({ rules: [['x', \"return 'X';\"]] }, 'x');",
         "assert.equal(lexer.lex(), 'X');",
-        "const generated = require('./generated-cjs.cjs');",
-        "generated.lexer.setInput('x', {token: 'X'});",
-        "assert.equal(generated.lex(), 'X');",
-        "const generatedJs = require('./commonjs/lexer.js');",
-        "generatedJs.lexer.setInput('x', {token: 'X'});",
-        "assert.equal(generatedJs.lex(), 'X');",
-        "const instance = require('./instance.cjs');",
-        "instance.lexer.setInput('x');",
-        "assert.equal(instance.lex(), 'X');",
-        "import('./generated-esm.mjs').then(m => {",
-        "  m.generatedEsm.setInput('x', {token: 'X'});",
-        "  assert.equal(m.lex(), 'X');",
-        "});",
-        "import('./esm/lexer.js').then(m => {",
-        "  m.lexer.setInput('x', {token: 'X'});",
-        "  assert.equal(m.lex(), 'X');",
-        "});",
-        "import('./api.mjs').then(m => {",
-        "  m.apiLexer.setInput('x');",
-        "  assert.equal(m.lex(), 'X');",
-        "});",
         "import('@ull-esit-pl/jison-lex').then(m => assert.equal(m.default, Lexer));"
     ].join("\n");
-    execFileSync(process.execPath, ["-e", runtime], { cwd: dir, stdio: "inherit" });
+    execFileSync(process.execPath, ["-e", packageRuntime], { cwd: dir, stdio: "inherit" });
 } finally {
     fs.rmSync(dir, { recursive: true, force: true });
     fs.rmSync(standalone, { recursive: true, force: true });

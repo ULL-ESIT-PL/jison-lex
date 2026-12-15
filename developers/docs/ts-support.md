@@ -232,6 +232,25 @@ cambiar silenciosamente el formato solicitado.
   tarball, además de conservar la suite existente.
 - Integrar las pruebas en CI con las versiones de Node y TypeScript elegidas.
 
+#### Resultado: validación como consumidor
+
+- `npm test` incluye las 49 pruebas del lexer y `npm run test:types`. Este
+  último instala el tarball generado con `npm pack` en un proyecto temporal,
+  prueba la API del paquete y genera lexers mediante CLI y API.
+- Los consumidores compilados con `tsc --noEmit` cubren `.mjs`, `.cjs` y
+  `.js` en contextos CommonJS y ESM, con NodeNext y bundler en TypeScript
+  5.0.4 y 7.0.2. Hay casos negativos para exports, tokens, `yy`, resultados
+  de `next()` y localizaciones.
+- En otro proyecto temporal sin `jison-lex` se compilan las declaraciones
+  autónomas y se ejecutan los lexers generados. Se contrastan los exports,
+  el `moduleName`, `yy`, los tokens de cadena y numéricos, la regla omitida,
+  EOF y los rangos de localización.
+- La suite completa ampliada ha pasado localmente con Node 20.19.0, 22.13.0,
+  24.0.0 y 24.24.0. La [CI](../../.github/workflows/tests.yml) ya ejecuta
+  `npm test` con las versiones mínimas y recientes de las ramas 20, 22 y 24,
+  por lo que ejecutará también estos casos; la nueva ejecución en GitHub queda
+  pendiente de publicar los cambios.
+
 ### 5. Documentar y aplicar lo aprendido a Jison
 
 - Documentar instalación, ejemplos de consumo CommonJS y ESM, generación de
