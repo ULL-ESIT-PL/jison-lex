@@ -1,0 +1,25 @@
+tests/regexplexer.js
+  s_5e66d7ca9aa558::t_a5d6d7a2a8e067 2-36,605-636
+  s_5e66d7ca9aa558::t_f2ec903f37d45d 637
+developers/docs/ts-support.md
+  s_5e66d7ca9aa558::t_c9adc237de56b6 75-79,82-124
+  s_5e66d7ca9aa558::t_9b9227386399b4 80-81
+.github/workflows/tests.yml
+  s_5e66d7ca9aa558::t_a5d6d7a2a8e067 13,15,26
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "ee2fd8d5013dda43249f2ea856c7d1e593cbba5b",
+  "prompts": {},
+  "sessions": {
+    "s_5e66d7ca9aa558": {
+      "agent_id": {
+        "tool": "github-copilot-cli",
+        "id": "ef3f0c6a-9e44-4a61-9dd6-4511f97a3025",
+        "model": "unknown"
+      },
+      "human_author": "Casiano Rodriguez-Leon <crguezl@ull.edu.es>"
+    }
+  }
+}
