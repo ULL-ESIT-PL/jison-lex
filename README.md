@@ -34,6 +34,35 @@ npm install @ull-esit-pl/jison-lex
 
 For more information see the section : https://docs.github.com/en/packages/working-with-a-github-packages-registry/working-with-the-npm-registry#authenticating-with-a-personal-access-token of the GitHub documentation.
 
+## TypeScript
+
+The package includes declarations for TypeScript 5.0 and later. Its runtime
+export remains CommonJS; it can also be imported as a default export from an
+ES module:
+
+```ts
+import RegExpLexer from "@ull-esit-pl/jison-lex";
+
+const lexer = new RegExpLexer<"NUMBER", { count: number }>({
+  rules: [["[0-9]+", "return 'NUMBER';"]]
+});
+lexer.setInput("42", { count: 0 });
+const token = lexer.lex(); // "NUMBER" | number (including the default EOF)
+```
+
+In a CommonJS TypeScript module, use
+`import RegExpLexer = require("@ull-esit-pl/jison-lex")`. The function can
+also be called without `new`, and `RegExpLexer.Grammar` describes grammar
+objects. The generic token and `yy` types are supplied by the caller: arbitrary
+JavaScript actions are not analyzed or checked against them. Without a token
+type, `lex()` returns `unknown`. Some state fields, such as `yytext` and
+`yylloc`, are optional because they are initialized by `setInput`; `yy` is
+partial because it starts empty.
+
+These declarations describe the package API, not the JavaScript lexers it
+generates. To run the package-consumer checks separately, use
+`npm run test:types`.
+
 ## Usage
 
 ```

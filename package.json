@@ -17,7 +17,12 @@
     "flex",
     "tokenizer"
   ],
-  "exports": "./index.js",
+  "exports": {
+    ".": {
+      "types": "./index.d.ts",
+      "default": "./index.js"
+    }
+  },
   "repository": {
     "type": "git",
     "url": "git+https://github.com/ULL-ESIT-PL/jison-lex.git"
@@ -26,6 +31,7 @@
     "url": "https://github.com/ULL-ESIT-PL/jison-lex.git/issues"
   },
   "main": "index.js",
+  "types": "index.d.ts",
   "bin": {
     "jison-lex": "cli.js"
   },
@@ -38,10 +44,13 @@
   },
   "devDependencies": {
     "jsdoc": "^4.0.0",
-    "test": "0.4.4"
+    "test": "0.4.4",
+    "typescript": "^7.0.2",
+    "typescript-min": "npm:typescript@5.0.4"
   },
   "scripts": {
-    "test": "node tests/all-tests.js",
+    "test": "node tests/all-tests.js && npm run test:types",
+    "test:types": "node tests/types/run.js",
     "pub": "source .env && npm publish",
     "grammar": "jison examples/grammar.jison -o examples/parser.js",
     "clean": "rm -f examples/example.js examples/parser.js",

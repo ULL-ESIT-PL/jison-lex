@@ -82,8 +82,8 @@ como con las instaladas mediante `npm ci` en un directorio aislado.
 
 La CI ahora incluye las versiones mínimas y las versiones recientes de las
 ramas 20, 22 y 24; ejecuta `npm ci` y se activa con los pushes de cualquier
-rama y los pull requests dirigidos a `master` o `main`. Su ejecución en GitHub
-debe confirmarse al publicar los cambios. El rango `>=24` también comprende
+rama y los pull requests dirigidos a `master` o `main`. El usuario confirmó
+que la acción se ejecutó correctamente en GitHub. El rango `>=24` también comprende
 versiones posteriores a 24, que esta matriz todavía no cubre.
 
 Las nuevas pruebas generan e importan archivos `.mjs` reales tanto desde la
@@ -136,6 +136,22 @@ esta fase no instala TypeScript ni afirma haberlas probado.
   un módulo ESM ejecutable al paquete por el mero hecho de añadir tipos.
 - Comprobar con `npm pack` que las declaraciones se incluyen en el paquete
   publicado y que un proyecto consumidor las resuelve.
+
+#### Resultado: declaraciones de la API
+
+- `index.d.ts` describe el export CommonJS, su uso con y sin `new`, la
+  generación y el estado del lexer. Los genéricos opcionales de tokens y `yy`
+  son una declaración del consumidor, no una inferencia ni una comprobación
+  de las acciones. Por defecto el token es `unknown`; los campos inicializados
+  por `setInput` son opcionales y `yy` es parcial.
+- El campo `types` y la condición `types` de `exports` apuntan a las
+  declaraciones. El export ejecutable continúa apuntando a `index.js`.
+- `npm run test:types` genera el tarball, lo instala en un consumidor temporal
+  y comprueba la resolución y los casos positivos y negativos con TypeScript
+  5.0.4 y 7.0.2 en modos NodeNext y bundler. También prueba `require` y el
+  import ESM en ejecución. La suite general incluye esta comprobación.
+- Esta fase no genera declaraciones para los lexers producidos: ese trabajo
+  permanece en la fase 3.
 
 ### 3. Diseñar la generación opcional de declaraciones
 
