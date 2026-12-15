@@ -4,22 +4,7 @@ A lexical analyzer generator used by [ull-esit-pl/jison](https://github.com/ull-
 
 ## Installation
 
-The easiest way is to install the package from the GitHub repository:
-
-```
-npm install https://github.com/ull-esit-pl/jison-lex.git
-```
-The command above will install the latest version from the `master` branch of the repository and create a dependency like:
-
-```json
-{
-  "dependencies": {
-    "@ull-esit-pl/jison-lex": "github:ull-esit-pl/jison-lex"
-  }
-}
-```
-
-Alternatively, to install from the GitHub Package Registry, configure your `~/.npmrc` file with:
+To install the published package from GitHub Packages, configure your `~/.npmrc` file with:
 
 ```ini
 @ull-esit-pl:registry=https://npm.pkg.github.com
@@ -32,7 +17,25 @@ Replace `YOUR_GITHUB_TOKEN` with your personal GitHub token that has `read:packa
 npm install @ull-esit-pl/jison-lex
 ```
 
+Versions **0.4.0** and later include the TypeScript declarations described below.
+
 For more information see the section : https://docs.github.com/en/packages/working-with-a-github-packages-registry/working-with-the-npm-registry#authenticating-with-a-personal-access-token of the GitHub documentation.
+
+Alternatively, install the current `master` branch from GitHub:
+
+```sh
+npm install https://github.com/ull-esit-pl/jison-lex.git
+```
+
+This installs the latest version from `master` and creates a dependency like:
+
+```json
+{
+  "dependencies": {
+    "@ull-esit-pl/jison-lex": "github:ull-esit-pl/jison-lex"
+  }
+}
+```
 
 ## TypeScript
 
@@ -42,10 +45,6 @@ as described above and add TypeScript to your project if needed:
 ```sh
 npm install --save-dev typescript
 ```
-
-The GitHub command above installs `master`, which includes these declarations.
-The registry command installs the published version, which may not include them
-until a new release is published.
 
 ### Using the package API
 
