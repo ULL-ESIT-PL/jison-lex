@@ -81,6 +81,8 @@ describes grammar objects. For Node projects, use `module: "NodeNext"` and
 resolution.
 
 To run the TypeScript consumer checks separately, use `npm run test:types`.
+For runnable package and generated-lexer examples, see
+[`examples/ts`](examples/ts/README.md).
 
 ### Declarations for generated lexers
 

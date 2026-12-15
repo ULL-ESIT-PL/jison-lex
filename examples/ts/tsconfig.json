@@ -1,0 +1,14 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "NodeNext",
+    "moduleResolution": "NodeNext",
+    "strict": true
+  },
+  "files": [
+    "api-commonjs.cts",
+    "api-esm.mts",
+    "generated-commonjs.cts",
+    "generated-esm.mts"
+  ]
+}

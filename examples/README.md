@@ -8,8 +8,15 @@ This directory contains examples demonstrating different ways to use jison-lex i
 2. **Then try** [ecma-generated-module/](./ecma-generated-module/) - Learn modern ES6 modules approach.
 3. **Optionally** try [js-generated-module/](./js-generated-module/) - Learn browser usage with global vars
 4. **Optionally** try [amd-generated-module/](./amd-generated-module/) - Understand modular architecture with RequireJS
+5. **For TypeScript**, see [ts/](./ts/) - Use the package and generated lexers from CommonJS and ESM.
 
 ## Examples Overview
+
+### TypeScript (`ts/`)
+
+Complete Node.js examples cover the package API and generated lexers with
+declarations in both CommonJS and ESM. See [ts/README.md](./ts/README.md)
+for generation, compilation, and execution.
 
 ### 1. **Node.js / CommonJS** (`main.cjs`)
 Simple Node.js example using the default CommonJS module format.
