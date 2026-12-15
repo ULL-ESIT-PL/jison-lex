@@ -4,7 +4,9 @@ A lexical analyzer generator used by [@ull-esit-pl/jison](https://github.com/ull
 
 ## Installation
 
-To install the published package from GitHub Packages, configure your `~/.npmrc` file with:
+### From the GitHub Packages registry
+
+To install the published package from the GitHub Packages registry, configure your `~/.npmrc` file with:
 
 ```ini
 @ull-esit-pl:registry=https://npm.pkg.github.com
@@ -20,6 +22,8 @@ npm install @ull-esit-pl/jison-lex
 Versions **0.4.0** and later include the TypeScript declarations described below.
 
 For more information see the section : https://docs.github.com/en/packages/working-with-a-github-packages-registry/working-with-the-npm-registry#authenticating-with-a-personal-access-token of the GitHub documentation.
+
+### From the GitHub repository
 
 Alternatively, install the current `master` branch from GitHub:
 
