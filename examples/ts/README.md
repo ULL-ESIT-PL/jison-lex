@@ -59,7 +59,7 @@ The generated JavaScript and declarations are ignored by Git (see [`.gitignore`]
 regenerated with the commands above. The `.mts` and `.cts` source files
 compile to `.mjs` and `.cjs`, respectively.
 
-The generated declarations are standalone; the two generated lexers do not
+The generated declarations (`lexer.d.mts` and `lexer.d.cts`) are standalone; the two generated lexers (`lexer.mjs` and `lexer.cjs`) do not
 need `jison-lex` at runtime. The package API examples do need it. Token types
 are not inferred from JavaScript actions: the ESM examples explicitly specify
 the token contract, and callers must ensure it matches their grammars.
