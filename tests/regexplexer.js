@@ -1,5 +1,39 @@
 var RegExpLexer = require("../index"),
-    assert = require("assert");
+    assert = require("assert"),
+    fs = require("fs"),
+    os = require("os"),
+    path = require("path"),
+    execFileSync = require("child_process").execFileSync;
+
+function assertESModule(filename, lexerName) {
+    var code = [
+        "import assert from 'node:assert/strict';",
+        "import { pathToFileURL } from 'node:url';",
+        "const module = await import(pathToFileURL(process.argv[1]).href);",
+        "assert.deepEqual(Object.keys(module).sort(), [process.argv[2], 'lex'].sort());",
+        "const lexer = module[process.argv[2]];",
+        "lexer.setInput('x 9', { token: 'X' });",
+        "assert.equal(module.lex(), 'X');",
+        "assert.equal(lexer.yytext, 'x');",
+        "assert.deepEqual(lexer.yylloc.range, [0, 1]);",
+        "assert.equal(lexer.next(), false);",
+        "assert.equal(module.lex(), 42);",
+        "assert.deepEqual(lexer.yylloc.range, [2, 3]);",
+        "assert.equal(module.lex(), lexer.EOF);"
+    ].join("\n");
+    execFileSync(process.execPath, ["--input-type=module", "-e", code, filename, lexerName], { stdio: "pipe" });
+}
+
+function esmGrammar(moduleType, moduleName) {
+    return {
+        rules: [
+            ["x", "return yy.token;"],
+            [" +", ""],
+            ["9", "return 42;"]
+        ],
+        options: { moduleType: moduleType, moduleName: moduleName, ranges: true }
+    };
+}
 
 exports["test basic matchers"] = function() {
     var dict = {
@@ -566,6 +600,39 @@ exports["test generate with esm moduleType option"] = function() {
     assert.equal(lexer.lex(), "Y");
     assert.equal(lexer.lex(), "X");
     assert.equal(lexer.lex(), "EOF");
+};
+
+exports["test real ES modules from API"] = function() {
+    var dir = fs.mkdtempSync(path.join(os.tmpdir(), "jison-lex-esm-"));
+    try {
+        ["es6", "esm"].forEach(function(moduleType) {
+            var filename = path.join(dir, moduleType + ".mjs");
+            fs.writeFileSync(filename, RegExpLexer.generate(esmGrammar(moduleType, "customLexer")));
+            assertESModule(filename, "customLexer");
+        });
+        var filename = path.join(dir, "instance.mjs");
+        var lexer = new RegExpLexer(esmGrammar("es6", "customLexer"));
+        fs.writeFileSync(filename, lexer.generateESModule());
+        assertESModule(filename, "customLexer");
+    } finally {
+        fs.rmSync(dir, { recursive: true, force: true });
+    }
+};
+
+exports["test real ES modules from CLI"] = function() {
+    var dir = fs.mkdtempSync(path.join(os.tmpdir(), "jison-lex-cli-"));
+    try {
+        var grammar = esmGrammar(undefined, "customLexer");
+        var input = path.join(dir, "grammar.json");
+        fs.writeFileSync(input, JSON.stringify(grammar));
+        ["es6", "esm"].forEach(function(moduleType) {
+            var output = path.join(dir, moduleType + ".mjs");
+            execFileSync(process.execPath, [path.join(__dirname, "../cli.js"), "-t", moduleType, "-o", output, input]);
+            assertESModule(output, "customLexer");
+        });
+    } finally {
+        fs.rmSync(dir, { recursive: true, force: true });
+    }
 };
 
 exports["test DJ lexer"] = function() {

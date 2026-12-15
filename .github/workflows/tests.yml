@@ -2,7 +2,6 @@ name: Tests
 
 on:
   push:
-    branches: [ master, main ]
   pull_request:
     branches: [ master, main ]
 
@@ -11,8 +10,9 @@ jobs:
     runs-on: ubuntu-latest
 
     strategy:
+      fail-fast: false
       matrix:
-        node-version: [18.x, 20.x, 22.x]
+        node-version: ['20.19.0', '20.x', '22.13.0', '22.x', '24.0.0', '24.x']
 
     steps:
     - uses: actions/checkout@v4
@@ -23,9 +23,7 @@ jobs:
         node-version: ${{ matrix.node-version }}
 
     - name: Install dependencies
-      run: npm install
-      env:
-        NPM_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      run: npm ci
 
     - name: Run tests
       run: npm test

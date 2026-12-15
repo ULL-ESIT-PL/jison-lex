@@ -72,6 +72,56 @@ el comportamiento de los lexers existentes.
   de resolución que se probarán. No restringir los tipos más allá de lo que
   realmente garantiza el código.
 
+#### Resultado: línea base y pruebas
+
+Antes de los cambios se ejecutó la suite con las dependencias ya instaladas:
+**45 pruebas superadas** en cada una de las versiones de Node 20.19.0,
+22.13.0, 24.0.0 y 24.24.0. Tras añadir las pruebas de importación real, las
+cuatro versiones pasan **47 pruebas**, tanto con las dependencias existentes
+como con las instaladas mediante `npm ci` en un directorio aislado.
+
+La CI ahora incluye las versiones mínimas y las versiones recientes de las
+ramas 20, 22 y 24; ejecuta `npm ci` y se activa con los pushes de cualquier
+rama y los pull requests dirigidos a `master` o `main`. Su ejecución en GitHub
+debe confirmarse al publicar los cambios. El rango `>=24` también comprende
+versiones posteriores a 24, que esta matriz todavía no cubre.
+
+Las nuevas pruebas generan e importan archivos `.mjs` reales tanto desde la
+API como desde la CLI, para `es6` y `esm`, y comprueban `moduleName`,
+exports, tokens de cadena y numéricos, `yy`, entrada omitida y rangos de
+localización. Otros ejemplos de condiciones de inicio y errores existentes
+están en [`tests/regexplexer.js`](../../tests/regexplexer.js).
+
+#### Inventario del contrato actual
+
+Este inventario describe el comportamiento observado, no una garantía de que
+se puedan inferir automáticamente los tipos de una gramática:
+
+| Elemento | Comportamiento relevante |
+| --- | --- |
+| Export del paquete | CommonJS exporta la función `RegExpLexer`; se puede invocar con o sin `new`. |
+| Gramática | `RegExpLexer(dict, input?, tokens?)` y `RegExpLexer.generate(dict, tokens?)` aceptan texto lex u objeto. El objeto usa `rules` y puede incluir `macros`, `startConditions`, `options`, `actionInclude` y `moduleInclude`. Una regla contiene patrón y acción, opcionalmente precedidos por condiciones de inicio; las acciones pueden ser cadenas o funciones. El procesamiento puede modificar reglas y macros recibidas. |
+| Tokens | El argumento `tokens` relaciona identificadores numéricos con nombres; las acciones que devuelven nombres reconocidos pueden transformarse para devolver los identificadores. Las acciones arbitrarias también pueden devolver otros valores verdaderos. |
+| Generación | `RegExpLexer.generate()` devuelve código como cadena. El lexer construido añade `generate()`, `generateModule()`, `generateCommonJSModule()`, `generateAMDModule()` y `generateESModule()`, también con resultado de tipo cadena. Solo las instancias creadas con `RegExpLexer` reciben esos métodos adicionales. |
+| Opciones | `moduleType` y `moduleName` seleccionan formato y nombre; también se usan, entre otras, `ranges`, `flex`, `backtrack_lexer` y `case-insensitive`. La API sin `moduleType` genera IIFE; la CLI usa CommonJS por defecto. |
+| Entrada y estado | `setInput(input, yy?)` reinicia el estado y devuelve el lexer. Sin `yy` reutiliza el contexto existente o crea uno vacío. Los lexers generados deben inicializarse con `setInput` antes de analizar. |
+| Lectura | `next()` puede devolver `false` para una regla omitida; `lex()` continúa hasta obtener un resultado verdadero. Por defecto `EOF` vale `1`, aunque una regla explícita puede devolver otro token de fin. No se debe limitar el resultado de acciones arbitrarias a cadenas. |
+| Localización | `yytext`, `yyleng`, `yylineno` y `yylloc` reflejan el estado del análisis. `yylloc` contiene líneas y columnas; `range` se añade cuando `options.ranges` está activo. |
+| Condiciones | `begin` y `pushState` apilan estados; `popState`, `topState` y `stateStackSize` permiten consultarlos y modificarlos. También están disponibles `input`, `unput`, `more`, `less` y `reject`. |
+| Errores | Una gramática o JavaScript generado inválidos pueden fallar durante el análisis o generación. Por defecto un error léxico lanza `Error`; si existe `yy.parser`, se delega en su `parseError`. `reject()` sin `backtrack_lexer` también notifica un error léxico. |
+
+#### Decisión inicial de compatibilidad TypeScript
+
+Para las siguientes fases se fija **TypeScript 5.0** como versión mínima
+objetivo, y se probarán esa versión y una versión actual. NodeNext será el
+modo principal para consumidores Node; también se probará `bundler` para
+consumidores que utilicen empaquetadores. TypeScript 4.7 introdujo NodeNext
+y las extensiones `.d.mts`/`.d.cts`; TypeScript 5.0 incorporó `bundler`.
+Véanse las notas oficiales de [TypeScript 4.7](https://www.typescriptlang.org/docs/handbook/release-notes/typescript-4-7.html)
+y [TypeScript 5.0](https://www.typescriptlang.org/docs/handbook/release-notes/typescript-5-0.html).
+La compatibilidad efectiva deberá verificarse al implementar las declaraciones;
+esta fase no instala TypeScript ni afirma haberlas probado.
+
 ### 2. Publicar declaraciones para la API del paquete
 
 - Añadir declaraciones mantenidas junto al código JavaScript, describiendo el
