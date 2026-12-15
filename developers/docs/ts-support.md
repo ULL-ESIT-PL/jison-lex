@@ -157,18 +157,27 @@ esta fase no instala TypeScript ni afirma haberlas probado.
 
 - Mantener intactos el JavaScript, las opciones y los valores de retorno
   actuales por defecto. La generación de declaraciones será explícita.
-- Definir una opción de CLI para generar el archivo de declaraciones junto al
-  JavaScript y una API programática que devuelva su contenido sin cambiar el
+- Añadir la opción independiente `--types` para generar las declaraciones junto
+  al JavaScript. `-t` seguirá seleccionando el formato JavaScript; sin
+  `--types` no cambiará el comportamiento actual.
+- Exigir `-o` con `--types` y mostrar un error claro si no se proporciona, para
+  evitar mezclar declaraciones y JavaScript en stdout. Queda por definir cómo
+  admitir la gramática por stdin: la CLI actual escribe en stdout en ese caso.
+- Definir una API programática que devuelva las declaraciones sin cambiar el
   retorno actual de `generate()`.
-- Resolver explícitamente el comportamiento cuando la CLI recibe la gramática
-  por stdin o escribe JavaScript en stdout: no mezclar declaraciones y código
-  en el mismo flujo. Diseñar errores claros o una ruta de salida explícita.
 - Hacer que las declaraciones de CommonJS y ESM correspondan a sus exports
   reales, incluido `moduleName` en ESM. Validar o rechazar nombres que no se
   puedan representar de forma segura, en vez de generar declaraciones inválidas.
 - Inicialmente limitar esta función a CommonJS y ESM. Conservar AMD e IIFE
   sin cambios y comunicar claramente si se solicitan declaraciones para esos
   formatos; considerar su soporte en una fase posterior.
+
+Ejemplo de uso acordado:
+
+```sh
+jison-lex lexer.l -t esm -o lexer.mjs --types
+# Genera lexer.mjs y lexer.d.mts
+```
 
 #### Extensiones y resolución
 
