@@ -1,0 +1,45 @@
+tests/types/consumer.cts
+  s_5e66d7ca9aa558::t_2bf5d8f1e2b956 23-24,35
+  s_5e66d7ca9aa558::t_7b2362d5785dbe 1-22,25-34
+tests/types/run.js
+  s_5e66d7ca9aa558::t_7b2362d5785dbe 1-50
+tests/types/tsconfig.node.json
+  s_5e66d7ca9aa558::t_7b2362d5785dbe 1-9
+developers/docs/ts-support.md
+  s_5e66d7ca9aa558::t_2abc3abe02d881 85-86,140-154
+  s_5e66d7ca9aa558::t_9141d288ddd944 155
+tests/types/bundler.ts
+  s_5e66d7ca9aa558::t_7b2362d5785dbe 1-5
+README.md
+  s_5e66d7ca9aa558::t_2abc3abe02d881 37-65
+index.d.ts
+  s_5e66d7ca9aa558::t_2abc3abe02d881 82
+  s_5e66d7ca9aa558::t_2bf5d8f1e2b956 45-49,54-55
+  s_5e66d7ca9aa558::t_7b2362d5785dbe 1-44,50-53,56-81,83-91
+tests/types/tsconfig.bundler.json
+  s_5e66d7ca9aa558::t_7b2362d5785dbe 1-9
+package.json
+  s_5e66d7ca9aa558::t_7b2362d5785dbe 20-25,34,47-49,52-53
+tests/types/consumer.mts
+  s_5e66d7ca9aa558::t_7b2362d5785dbe 1-5
+  s_5e66d7ca9aa558::t_2bf5d8f1e2b956 10-14
+  s_5e66d7ca9aa558::t_2abc3abe02d881 6-9
+package-lock.json
+  s_5e66d7ca9aa558::t_cf05980bf1e5ce 19-21,24,115-454,718-767
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "df91254b4dd17e8722154e700fabe06b86826fb8",
+  "prompts": {},
+  "sessions": {
+    "s_5e66d7ca9aa558": {
+      "agent_id": {
+        "tool": "github-copilot-cli",
+        "id": "ef3f0c6a-9e44-4a61-9dd6-4511f97a3025",
+        "model": "unknown"
+      },
+      "human_author": "Casiano Rodriguez-Leon <crguezl@ull.edu.es>"
+    }
+  }
+}
