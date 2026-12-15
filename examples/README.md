@@ -9,6 +9,7 @@ This directory contains examples demonstrating different ways to use jison-lex i
 3. **Optionally** try [js-generated-module/](./js-generated-module/) - Learn browser usage with global vars
 4. **Optionally** try [amd-generated-module/](./amd-generated-module/) - Understand modular architecture with RequireJS
 5. **For TypeScript**, see [ts/](./ts/) - Use the package and generated lexers from CommonJS and ESM.
+6. For a production-ready example see repo https://github.com/ULL-ESIT-PL/test-jison-lex
 
 ## Examples Overview
 
