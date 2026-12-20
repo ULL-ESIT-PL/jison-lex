@@ -11,11 +11,21 @@
   },
   "keywords": [
     "jison",
+    "jison-typescript", 
+    "jison-esm", 
+    "es6-modules",
+    "bison",
+    "yacc",
     "parser",
     "generator",
     "lexer",
     "flex",
-    "tokenizer"
+    "tokenizer",
+    "jison-lex",
+    "lexer",
+    "flex",
+    "tokenizer",
+    "compiler"
   ],
   "exports": {
     ".": {
