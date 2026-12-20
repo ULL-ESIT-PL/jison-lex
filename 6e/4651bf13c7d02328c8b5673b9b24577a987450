@@ -1,0 +1,14 @@
+package.json
+  h_a580421f60d2d7 14-18,23-28
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "6e4651bf13c7d02328c8b5673b9b24577a987450",
+  "prompts": {},
+  "humans": {
+    "h_a580421f60d2d7": {
+      "author": "Casiano Rodriguez-Leon <crguezl@ull.edu.es>"
+    }
+  }
+}
