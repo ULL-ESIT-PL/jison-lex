@@ -2,7 +2,7 @@
 
 A lexical analyzer generator used by [@ull-esit-pl/jison](https://github.com/ull-esit-pl/jison). It takes a lexical grammar definition (either in JSON or Bison's lexical grammar format) and outputs a JavaScript lexer.
 
-This fork has been created as an effort to keep a version of [zaach/jison-lex](https://github.com/zaach/jison-lex) updated to the latest JS/TS standards and features.
+This fork has been created as an effort to keep an updated version of [zaach/jison-lex](https://github.com/zaach/jison-lex) including the latest JS/TS standards and features.
 
 ## Installation
 
