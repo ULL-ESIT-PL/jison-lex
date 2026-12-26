@@ -1,0 +1,22 @@
+examples/active-states/README.md
+  h_a580421f60d2d7 1-22
+docs/RegExpLexer.html
+  h_a580421f60d2d7 325,331
+docs/global.html
+  h_a580421f60d2d7 437,682,969,1256,1497,1782,1959,2017-2221,2962,3037,3043
+docs/index.html
+  h_a580421f60d2d7 47-48,50-51,58,60-70,83,169-170,178-184,222-244,246-267,270-310,312,319-321,331-334,341-361,460-474,476-479,481-485,487-494,496-615,619-620,622-624,639-643,656,662
+docs/index.js.html
+  h_a580421f60d2d7 221-226,585-630,754-763,785-788,812-815,878-880,884,898,904
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "7aeecb60ba18ee9e2df7ed0224296ac8e23b15b7",
+  "prompts": {},
+  "humans": {
+    "h_a580421f60d2d7": {
+      "author": "Casiano Rodriguez-Leon <crguezl@ull.edu.es>"
+    }
+  }
+}
