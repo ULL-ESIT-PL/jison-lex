@@ -20,3 +20,17 @@ It recognizes identifiers, string literals, and comments.
       // Leaving: STRING
       // false
     ```
+3. You can also use the script [use-active-example.js](use-active-example.js):
+
+    ```
+    ./use-active-example.js 'abc "string literal" /* comment */'
+    ```
+    Which produces the following output:
+
+    ```
+    Token: ID, Match: abc, Matched: abc, _input:  "string literal" /* comment */
+    Current stack: [ 'INITIAL', 'STRING' ]
+    Token: STRING_TEXT, Match: string literal, Matched: abc "string literal, _input:  /* comment */
+    Leaving: STRING
+    ```
+
