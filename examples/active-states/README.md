@@ -81,3 +81,7 @@ Start conditions are declared in the definitions (first) section of the input us
                         }
 <<EOF>>                 { return 'EOF'; }
 ```
+
+## See also
+
+- The example of semantic whitespace in the @ull-esit-pl/jison repository: https://github.com/ULL-ESIT-PL/jison/tree/master/examples#semantic-whitespace-example
