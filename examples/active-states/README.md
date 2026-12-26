@@ -37,7 +37,7 @@ It recognizes identifiers, string literals, and comments.
     ```
 ## Start Conditions
 
-The code of [action-example.l](action-example.l) illustrates the use of start conditions in a lexer:
+The code of [action-example.l](action-example.l) illustrates the use of [start conditions](https://westes.github.io/flex/manual/Start-Conditions.html) in a lexer:
 
 ```js
 %x STRING COMMENT
