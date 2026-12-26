@@ -84,7 +84,7 @@ Start conditions are declared in the definitions (first) section of the input us
 
 ## Example: A lexer returning an array of tokens
 
-- The example of semantic whitespace in the @ull-esit-pl/jison repository: https://github.com/ULL-ESIT-PL/jison/tree/master/examples#semantic-whitespace-example
+- The example of semantic whitespace in the [@ull-esit-pl/jison](https://github.com/ULL-ESIT-PL/jison) repository: https://github.com/ULL-ESIT-PL/jison/tree/master/examples#semantic-whitespace-example
 
-  The gramar describes a simple language where indentation is significant. The [jison grammar](https://github.com/ULL-ESIT-PL/jison/blob/master/examples/semwhitespace.jison)
-  declares `%options token-stack` to indicate that the lexer can return multiple tokens in an array. The lexer uses a stack to keep track of the indentation levels and returns `INDENT` and `DEDENT` tokens as needed.
+The gramar describes a simple language where indentation is significant. The [jison grammar](https://github.com/ULL-ESIT-PL/jison/blob/master/examples/semwhitespace.jison) declares `%options token-stack` ** and the paarser must consume the tokens in reverse order.  
+The lexer uses a stack to keep track of the indentation levels and returns `INDENT` and `DEDENT` tokens as needed.
