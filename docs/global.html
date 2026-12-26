@@ -434,7 +434,7 @@ This is the main entry point for generating lexer code in different module forma
     
     <dt class="tag-source">Source:</dt>
     <dd class="tag-source"><ul class="dummy"><li>
-        <a href="index.js.html">index.js</a>, <a href="index.js.html#line545">line 545</a>
+        <a href="index.js.html">index.js</a>, <a href="index.js.html#line551">line 551</a>
     </li></ul></dd>
     
 
@@ -679,7 +679,7 @@ Use this for browser-based projects using the RequireJS loader.</p>
     
     <dt class="tag-source">Source:</dt>
     <dd class="tag-source"><ul class="dummy"><li>
-        <a href="index.js.html">index.js</a>, <a href="index.js.html#line729">line 729</a>
+        <a href="index.js.html">index.js</a>, <a href="index.js.html#line783">line 783</a>
     </li></ul></dd>
     
 
@@ -966,7 +966,7 @@ This is the standard format for Node.js modules using require() and exports.</p>
     
     <dt class="tag-source">Source:</dt>
     <dd class="tag-source"><ul class="dummy"><li>
-        <a href="index.js.html">index.js</a>, <a href="index.js.html#line765">line 765</a>
+        <a href="index.js.html">index.js</a>, <a href="index.js.html#line810">line 810</a>
     </li></ul></dd>
     
 
@@ -1253,7 +1253,7 @@ Supports tree-shaking in bundlers like Webpack, Vite, and Rollup.</p>
     
     <dt class="tag-source">Source:</dt>
     <dd class="tag-source"><ul class="dummy"><li>
-        <a href="index.js.html">index.js</a>, <a href="index.js.html#line800">line 800</a>
+        <a href="index.js.html">index.js</a>, <a href="index.js.html#line845">line 845</a>
     </li></ul></dd>
     
 
@@ -1494,7 +1494,7 @@ Assembles the final lexer source from processed grammar options.</p>
     
     <dt class="tag-source">Source:</dt>
     <dd class="tag-source"><ul class="dummy"><li>
-        <a href="index.js.html">index.js</a>, <a href="index.js.html#line603">line 603</a>
+        <a href="index.js.html">index.js</a>, <a href="index.js.html#line655">line 655</a>
     </li></ul></dd>
     
 
@@ -1779,7 +1779,7 @@ This creates a standalone lexer with a global variable in browsers or Node.js.</
     
     <dt class="tag-source">Source:</dt>
     <dd class="tag-source"><ul class="dummy"><li>
-        <a href="index.js.html">index.js</a>, <a href="index.js.html#line691">line 691</a>
+        <a href="index.js.html">index.js</a>, <a href="index.js.html#line753">line 753</a>
     </li></ul></dd>
     
 
@@ -1956,7 +1956,7 @@ This internal function is wrapped by module-specific generators.</p>
     
     <dt class="tag-source">Source:</dt>
     <dd class="tag-source"><ul class="dummy"><li>
-        <a href="index.js.html">index.js</a>, <a href="index.js.html#line626">line 626</a>
+        <a href="index.js.html">index.js</a>, <a href="index.js.html#line678">line 678</a>
     </li></ul></dd>
     
 
@@ -1986,6 +1986,211 @@ This internal function is wrapped by module-specific generators.</p>
         
 <div class="param-desc">
     <p>JavaScript code for the lexer core implementation</p>
+</div>
+
+
+
+<dl>
+    <dt>
+        Type
+    </dt>
+    <dd>
+        
+<span class="param-type">string</span>
+
+
+    </dd>
+</dl>
+
+    
+
+
+
+
+
+        
+            
+
+    
+
+    
+    <h4 class="name" id="generateTypes"><span class="type-signature"></span>generateTypes<span class="signature">(dict, moduleType<span class="signature-attributes">opt</span>)</span><span class="type-signature"> &rarr; {string}</span></h4>
+    
+
+    
+
+
+
+<div class="description">
+    <p>Generates standalone TypeScript declarations for a CommonJS or ESM lexer.</p>
+</div>
+
+
+
+
+
+
+
+
+
+    <h5>Parameters:</h5>
+    
+
+<table class="params">
+    <thead>
+    <tr>
+        
+        <th>Name</th>
+        
+
+        <th>Type</th>
+
+        
+        <th>Attributes</th>
+        
+
+        
+
+        <th class="last">Description</th>
+    </tr>
+    </thead>
+
+    <tbody>
+    
+
+        <tr>
+            
+                <td class="name"><code>dict</code></td>
+            
+
+            <td class="type">
+            
+                
+<span class="param-type">Object</span>
+|
+
+<span class="param-type">string</span>
+
+
+            
+            </td>
+
+            
+                <td class="attributes">
+                
+
+                
+
+                
+                </td>
+            
+
+            
+
+            <td class="description last"><p>Lexer grammar</p></td>
+        </tr>
+
+    
+
+        <tr>
+            
+                <td class="name"><code>moduleType</code></td>
+            
+
+            <td class="type">
+            
+                
+<span class="param-type">string</span>
+
+
+            
+            </td>
+
+            
+                <td class="attributes">
+                
+                    &lt;optional><br>
+                
+
+                
+
+                
+                </td>
+            
+
+            
+
+            <td class="description last"><p>Override the grammar's module format</p></td>
+        </tr>
+
+    
+    </tbody>
+</table>
+
+
+
+
+
+
+<dl class="details">
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+    <dt class="tag-source">Source:</dt>
+    <dd class="tag-source"><ul class="dummy"><li>
+        <a href="index.js.html">index.js</a>, <a href="index.js.html#line563">line 563</a>
+    </li></ul></dd>
+    
+
+    
+
+    
+
+    
+</dl>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<h5>Returns:</h5>
+
+        
+<div class="param-desc">
+    <p>TypeScript declaration source</p>
 </div>
 
 
@@ -2754,7 +2959,7 @@ and organizing rules by start conditions.</p>
     
     <dt class="tag-source">Source:</dt>
     <dd class="tag-source"><ul class="dummy"><li>
-        <a href="index.js.html">index.js</a>, <a href="index.js.html#line564">line 564</a>
+        <a href="index.js.html">index.js</a>, <a href="index.js.html#line616">line 616</a>
     </li></ul></dd>
     
 
@@ -2829,13 +3034,13 @@ and organizing rules by start conditions.</p>
 </div>
 
 <nav>
-    <h2><a href="index.html">Home</a></h2><h3>Classes</h3><ul><li><a href="RegExpLexer.html">RegExpLexer</a></li></ul><h3>Global</h3><ul><li><a href="global.html#buildActions">buildActions</a></li><li><a href="global.html#generate">generate</a></li><li><a href="global.html#generateAMDModule">generateAMDModule</a></li><li><a href="global.html#generateCommonJSModule">generateCommonJSModule</a></li><li><a href="global.html#generateESModule">generateESModule</a></li><li><a href="global.html#generateFromOpts">generateFromOpts</a></li><li><a href="global.html#generateModule">generateModule</a></li><li><a href="global.html#generateModuleBody">generateModuleBody</a></li><li><a href="global.html#prepareMacros">prepareMacros</a></li><li><a href="global.html#prepareRules">prepareRules</a></li><li><a href="global.html#prepareStartConditions">prepareStartConditions</a></li><li><a href="global.html#processGrammar">processGrammar</a></li></ul>
+    <h2><a href="index.html">Home</a></h2><h3>Classes</h3><ul><li><a href="RegExpLexer.html">RegExpLexer</a></li></ul><h3>Global</h3><ul><li><a href="global.html#buildActions">buildActions</a></li><li><a href="global.html#generate">generate</a></li><li><a href="global.html#generateAMDModule">generateAMDModule</a></li><li><a href="global.html#generateCommonJSModule">generateCommonJSModule</a></li><li><a href="global.html#generateESModule">generateESModule</a></li><li><a href="global.html#generateFromOpts">generateFromOpts</a></li><li><a href="global.html#generateModule">generateModule</a></li><li><a href="global.html#generateModuleBody">generateModuleBody</a></li><li><a href="global.html#generateTypes">generateTypes</a></li><li><a href="global.html#prepareMacros">prepareMacros</a></li><li><a href="global.html#prepareRules">prepareRules</a></li><li><a href="global.html#prepareStartConditions">prepareStartConditions</a></li><li><a href="global.html#processGrammar">processGrammar</a></li></ul>
 </nav>
 
 <br class="clear">
 
 <footer>
-    Documentation generated by <a href="https://github.com/jsdoc/jsdoc">JSDoc 4.0.5</a> on Fri Nov 27 2026 12:18:24 GMT+0000 (Western European Standard Time)
+    Documentation generated by <a href="https://github.com/jsdoc/jsdoc">JSDoc 4.0.5</a> on Tue Dec 22 2026 10:10:52 GMT+0000 (Western European Standard Time)
 </footer>
 
 <script> prettyPrint(); </script>

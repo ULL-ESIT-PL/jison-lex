@@ -44,26 +44,30 @@
 
     <section>
         <article><h1>jison-lex</h1>
-<p>A lexical analyzer generator used by <a href="https://github.com/ull-esit-pl/jison">ull-esit-pl/jison</a>. It takes a lexical grammar definition (either in JSON or Bison's lexical grammar format) and outputs a JavaScript lexer.</p>
+<p>A lexical analyzer generator used by <a href="https://github.com/ull-esit-pl/jison">@ull-esit-pl/jison</a>. It takes a lexical grammar definition (either in JSON or Bison's lexical grammar format) and outputs a JavaScript lexer.</p>
+<p>This fork has been created as an effort to keep an updated version of <a href="https://github.com/zaach/jison-lex">zaach/jison-lex</a>, including the latest JS/TS standards and features.</p>
 <h2>Installation</h2>
-<p>The easiest way is to install the package from the GitHub repository:</p>
-<pre class="prettyprint source"><code>npm install https://github.com/ull-esit-pl/jison-lex.git
-</code></pre>
-<p>The command above will install the latest version from the <code>master</code> branch of the repository and create a dependency like:</p>
-<pre class="prettyprint source lang-json"><code>{
-  &quot;dependencies&quot;: {
-    &quot;@ull-esit-pl/jison-lex&quot;: &quot;github:ull-esit-pl/jison-lex&quot;
-  }
-}
-</code></pre>
-<p>Alternatively, to install from the GitHub Package Registry, configure your <code>~/.npmrc</code> file with:</p>
+<h3>From the GitHub Packages registry</h3>
+<p>To install the published package from the GitHub Packages registry, configure your <code>~/.npmrc</code> file with:</p>
 <pre class="prettyprint source lang-ini"><code>@ull-esit-pl:registry=https://npm.pkg.github.com
 //npm.pkg.github.com/:_authToken=YOUR_GITHUB_TOKEN
 </code></pre>
 <p>Replace <code>YOUR_GITHUB_TOKEN</code> with your personal GitHub token that has <code>read:packages</code> permissions. Then you can install the package with npm:</p>
 <pre class="prettyprint source lang-console"><code>npm install @ull-esit-pl/jison-lex
 </code></pre>
+<p>Versions <strong>0.4.0</strong> and later include the TypeScript declarations described below.</p>
 <p>For more information see the section : https://docs.github.com/en/packages/working-with-a-github-packages-registry/working-with-the-npm-registry#authenticating-with-a-personal-access-token of the GitHub documentation.</p>
+<h3>From the GitHub repository</h3>
+<p>Alternatively, install the current <code>master</code> branch from GitHub:</p>
+<pre class="prettyprint source lang-sh"><code>npm install https://github.com/ull-esit-pl/jison-lex.git
+</code></pre>
+<p>This installs the latest version from <code>master</code> and creates a dependency like:</p>
+<pre class="prettyprint source lang-json"><code>{
+  &quot;dependencies&quot;: {
+    &quot;@ull-esit-pl/jison-lex&quot;: &quot;github:ull-esit-pl/jison-lex&quot;
+  }
+}
+</code></pre>
 <h2>Usage</h2>
 <pre class="prettyprint source"><code>Usage: jison-lex [file] [options]
 
@@ -76,6 +80,7 @@ Options:
                                  &quot;js&quot; - IIFE standalone (global variable)
                                  &quot;amd&quot; - AMD/RequireJS modules
                                  &quot;es6&quot; (or &quot;esm&quot;) - ES6 Modules (import/export)
+   --types                       Generate a TypeScript declaration (requires -o)
    --version                     print version and exit
 </code></pre>
 <h2>The <code>lexer.lex()</code> function</h2>
@@ -161,7 +166,8 @@ tokens.forEach((t, index) => {
   Token 6: NUMBER   | Lexeme: &quot;3              &quot; | Location: 3:0
   Token 7: EOF      | Lexeme: &quot;               &quot; | Location: 3:1
 </code></pre>
-<h2>Programatic usage</h2>
+<h2>The way it works</h2>
+<p>The way it works is that the lexer maintains an internal state, including the current input, the position in the input, and the matched text so far.</p>
 <p>Here is an example using the node.js REPL. First we require the <code>@ull-esit-pl/jison-lex</code> package and create a lexer from a simple grammar:</p>
 <pre class="prettyprint source lang-js"><code>➜  test-jison-lex node
 > JisonLex = require('@ull-esit-pl/jison-lex');
@@ -169,6 +175,13 @@ tokens.forEach((t, index) => {
 > grammar = { rules: [ [&quot;x&quot;, &quot;return 'X';&quot; ], [&quot;y&quot;, &quot;return 'Y';&quot;], [&quot;$&quot;, &quot;return 'EOF'&quot;] ] } 
 > // or load from a file
 > // var grammar = fs.readFileSync('mylexer.l', 'utf8');
+{
+  rules: [
+    [ 'x', &quot;return 'X';&quot; ],
+    [ 'y', &quot;return 'Y';&quot; ],
+    [ '$', &quot;return 'EOF'&quot; ]
+  ]
+}
 </code></pre>
 <p>We can create a lexer object from the grammar using the constructor <code>new JisonLex(grammar)</code>:</p>
 <pre class="prettyprint source lang-js"><code>> lexer = new JisonLex(grammar);
@@ -206,22 +219,106 @@ tokens.forEach((t, index) => {
 }
 </code></pre>
 <p>We already seen how to use the <code>lexer.setInput</code>, <code>lexer.lex()</code> and <code>lexer.next()</code> methods:</p>
-<pre class="prettyprint source"><code>> lexer.setInput('xyxxy');
-> lexer.lex();
+<pre class="prettyprint source lang-js"><code>> lexer.setInput('xyxxy');
+</code></pre>
+<p>The way the lexer works is by modifying its internal state. For example, the previous call to <code>lexer.setInput('xyxxy')</code> modifies or introduces new properties in the <code>lexer</code> object such as <code>_input</code>, <code>done</code>, <code>yylineno</code>, <code>yytext</code>, <code>yylloc</code>, etc.:</p>
+<pre class="prettyprint source lang-js"><code>> lexer
+{ 
+  ... /* other properties as before */
+  _input: 'xyxxy', // internal input string
+  done: false,     // indicates if the lexer has reached the end of the input
+  yylineno: 0,     // current line number (0-based)
+  _backtrack: false,
+  _more: false, // indicates if the lexer is in &quot;more&quot; mode
+  yyleng: 0,
+  yylineno: 0,
+  match: '', // the last matched string
+  matched: '', // the entire matched string so far
+  yytext: '',  // the current matched text
+  conditionStack: [ 'INITIAL' ],
+  yylloc: { first_line: 1, first_column: 0, last_line: 1, last_column: 0 },
+  offset: 0 // the current offset in the input string
+}
+</code></pre>
+<p>When we call <code>lexer.lex()</code> it will return the next token and update the internal state of the lexer accordingly:</p>
+<pre class="prettyprint source lang-js"><code>> lexer.lex();
 'X'
-> lexer.lex();
+</code></pre>
+<p>Now the internal state of the lexer has changed:</p>
+<pre class="prettyprint source lang-js"><code>> lexer
+{
+   ... /* other properties as before */
+  _input: 'yxxy',
+  done: false,
+  _backtrack: false,
+  _more: false,
+  yyleng: 1,
+  yylineno: 0,
+  match: 'x',
+  matched: 'x',
+  yytext: 'x',
+  conditionStack: [ 'INITIAL' ],
+  yylloc: { first_line: 1, last_line: 1, first_column: 0, last_column: 1 },
+  offset: 0,
+  matches: [ 'x', index: 0, input: 'xyxxy', groups: undefined ]
+}
+</code></pre>
+<p>We can call <code>lexer.lex()</code> again to get the next token:</p>
+<pre class="prettyprint source lang-js"><code>> lexer.lex();
 'Y'
 </code></pre>
+<p>And the internal state of the lexer has changed again:</p>
+<pre class="prettyprint source lang-js"><code>{
+  ... /* other properties as before */
+  _input: 'xxy', // remaining input after matching  'x' and 'y'
+  done: false,
+  _backtrack: false,
+  _more: false,
+  yyleng: 1,
+  yylineno: 0,
+  match: 'y',
+  matched: 'xy', // the entire matched string so far
+  yytext: 'y',
+  conditionStack: [ 'INITIAL' ],
+  yylloc: { first_line: 1, last_line: 1, first_column: 1, last_column: 2 }, // Now the last_column is 2 because we have matched two characters so far
+  offset: 0,
+  matches: [ 'y', index: 0, input: 'yxxy', groups: undefined ]
+}
+</code></pre>
+<p>Let us consume the rest of the input:</p>
+<pre class="prettyprint source lang-js"><code>
+> while (lexer.lex() !== 'EOF') ;
+undefined
+> lexer
+{
+  /* ... other properties as before */
+  done: true, // indicates that the lexer has reached the end of the input
+  yytext: '',
+  match: '',
+  _input: '',
+  _backtrack: false,
+  _more: false,
+  yyleng: 0,
+  yylineno: 0,
+  matched: 'xyxxy',
+  conditionStack: [ 'INITIAL' ],
+  yylloc: { first_line: 1, last_line: 1, first_column: 5, last_column: 5 },
+  offset: 0,
+  matches: [ '', index: 0, input: '', groups: undefined ]
+}
+</code></pre>
+<h2>The <code>lexer.generate*Module()</code> methods</h2>
 <p>The <code>lexer.generate*Module()</code> methods can be used to generate a string containing the source code of a module in the corresponding format that exports the lexer and the <code>lex</code> function.</p>
-<p>The <code>JisonLex.generate(grammar)</code> method returns a string containing the source code of a lexer.</p>
+<p>The <code>JisonLex.generate(grammar)</code> method returns a string containing the source code of a lexer. Continuing with the previous REPL loop:</p>
 <pre class="prettyprint source lang-js"><code>> lexerSource = JisonLex.generate(grammar);
 '/* generated by jison-lex 0.3.13 */\n' +
   'var lexer = (function(){\n' +
   'var lexer = ({\n' +
   '        if (this.conditionStack.length && this.conditionStack[this.co'... 1199 more characters
 </code></pre>
-<pre class="prettyprint source lang-js"><code>> target = lexer.generateCommonJSModule() // Creates a string containing the source code of a CommonJS module that
-> target.length                           // exports the lexer and lex
+<p>The <code>lexer.generateCommonJSModule()</code> method creates a string containing the source code of a CommonJS module that exports the <code>lexer</code> object and the <code>lex</code> function:</p>
+<pre class="prettyprint source lang-js"><code>> target = lexer.generateCommonJSModule() 
+> target.length                           
 11295
 > target.substr(11100) // The last 195 characters of the generated module, which contains the export statements
 '?:y)/,/^(?:$)/],\n' +
@@ -231,16 +328,37 @@ tokens.forEach((t, index) => {
   '})();\n' +
   'exports.lexer = lexer;\n' +
   'exports.lex = function () { return lexer.lex.apply(lexer, arguments); };'
-> 
-> // You can also generate ES6 modules
-> target = lexer.generateESModule()
+>
+</code></pre>
+<p>You can also generate ES6 modules using the <code>lexer.generateESModule()</code> method:</p>
+<pre class="prettyprint source lang-js"><code>> target = lexer.generateESModule()
 > target.substr(-100)  // Shows the ES6 export statements
 '})();\n' +
   '\n' +
   'export { lexer };\n' +
   'export const lex = lexer.lex.bind(lexer);'
 </code></pre>
-<h2>Module Types Comparison</h2>
+<h3>ES6 Modules Support</h3>
+<p>This version of jison-lex supports generating lexers as ES6 Modules, the official JavaScript module standard.</p>
+<p>Generate ES6 Module Lexer</p>
+<pre class="prettyprint source lang-bash"><code>jison-lex -t es6 input.l -o output.mjs
+# or use the esm alias:
+jison-lex -t esm input.l -o output.mjs
+</code></pre>
+<p>Use in Node.js</p>
+<pre class="prettyprint source lang-js"><code>import { lexer, lex } from './lexer.mjs';
+
+lexer.setInput('input text');
+const token = lexer.lex();
+</code></pre>
+<p>Use in Browser</p>
+<pre class="prettyprint source lang-html"><code>&lt;script type=&quot;module&quot;>
+  import { lexer } from './lexer.mjs';
+  window.lexer = lexer;
+&lt;/script>
+</code></pre>
+<p>For a complete example with HTML, CSS, and application code, see <a href="examples/ecma-generated-module/">examples/ecma-generated-module/</a>.</p>
+<h3>Module Types Comparison</h3>
 <table>
 <thead>
 <tr>
@@ -339,40 +457,171 @@ lexer.setInput('input');
 <p>For detailed documentation and setup instructions for each module type, see <a href="examples/README.md">examples/README.md</a>.</p>
 <h2>Manually writing a lexer for Jison</h2>
 <p>See folder <a href="examples/manual-lexer">examples/manual-lexer</a> for an example of a hand written lexer compatible with a <a href="https://github.com/ull-esit-pl/jison">@ull-esit-pl/jison parser</a>.</p>
-<h2>ES6 Modules Support</h2>
-<p>This version of jison-lex supports generating lexers as ES6 Modules, the official JavaScript module standard.</p>
-<h3>Generate ES6 Module Lexer</h3>
-<pre class="prettyprint source lang-bash"><code>jison-lex -t es6 input.l -o output.mjs
-# or use the esm alias:
-jison-lex -t esm input.l -o output.mjs
-</code></pre>
-<h3>Use in Node.js</h3>
-<pre class="prettyprint source lang-js"><code>import { lexer, lex } from './lexer.mjs';
-
-lexer.setInput('input text');
-const token = lexer.lex();
-</code></pre>
-<h3>Use in Browser</h3>
-<pre class="prettyprint source lang-html"><code>&lt;script type=&quot;module&quot;>
-  import { lexer } from './lexer.mjs';
-  window.lexer = lexer;
-&lt;/script>
-</code></pre>
-<p>For a complete example with HTML, CSS, and application code, see <a href="examples/ecma-generated-module/">examples/ecma-generated-module/</a>.</p>
 <h2>Introduction to some advanced lexer methods and attributes</h2>
 <p>See folder <a href="examples/more/">examples/more/</a> for an example demonstrating the use of some of the lexer methods and attributes, such as the use of <code>this</code>, the methods <code>input()</code>, and <code>more()</code>, the attributes <code>matched</code> and <code>_input</code>.</p>
-<h2>Developers</h2>
-<p>See <a href="DEVELOPMENT.md">DEVELOPMENT.md</a> for instructions on how to publish the package and test it during development.</p>
+<h2>Longest match vs first match</h2>
+<p>See folder <a href="/examples/firstmatch-vs-longestmatch">/examples/firstmatch-vs-longestmatch</a> for an example
+on how to use the <em>flex</em> matching mode.
+The lexer <code>options.flex</code> property can be used to enable or disable flex matching mode: whether the lexer should use the first match or the longest match rule.</p>
+<h2>Word Rules and Word Boundaries</h2>
+<p>A &quot;Word Rule&quot; is a rule whose pattern matches <code>/\w+/</code>.
+The lexer generated by jison-lex appends a word boundary <code>\b</code> to the end of each &quot;word rule&quot; in the grammar. This is to ensure that the lexer does not match substrings of longer words. For example, if you have a rule for the word &quot;cat&quot;, it will not match &quot;caterpillar&quot; because jison-lex appends the word boundary (<code>/cat\b/</code>). Therefore, when matching &quot;word rules&quot;, the lexer will always match the longest possible word, even if the lexer <code>options.flex</code> property is set to <code>false</code>. See the example in folder <a href="examples/word-rules/">examples/word-rules/</a> for a demonstration of this behavior.</p>
+<h2>Active State Stack</h2>
+<p>See <a href="examples/active-states/">examples/active-states/</a> folder for an example of how to use active states in a lexer.</p>
+<h2>TypeScript</h2>
+<p>The package includes declarations for TypeScript 5.0 and later. Install it
+as described above and add TypeScript to your project if needed:</p>
+<pre class="prettyprint source lang-sh"><code>npm install --save-dev typescript
+</code></pre>
+<h3>Using the package API</h3>
+<p>The runtime package is CommonJS. In an ES module (<code>example.mts</code> with
+<code>module: &quot;NodeNext&quot;</code>), import its default export:</p>
+<pre class="prettyprint source lang-ts"><code>import RegExpLexer from &quot;@ull-esit-pl/jison-lex&quot;;
+
+const lexer = new RegExpLexer&lt;&quot;NUMBER&quot;, { count: number }>({
+  rules: [[&quot;[0-9]+&quot;, &quot;return 'NUMBER';&quot;]]
+});
+lexer.setInput(&quot;42&quot;, { count: 0 });
+const token = lexer.lex(); // &quot;NUMBER&quot; | number (including the default EOF)
+</code></pre>
+<p>In a CommonJS TypeScript module (<code>example.cts</code>), use <code>import = require</code>:</p>
+<pre class="prettyprint source lang-ts"><code>import RegExpLexer = require(&quot;@ull-esit-pl/jison-lex&quot;);
+
+const lexer = new RegExpLexer({
+  rules: [[&quot;[0-9]+&quot;, &quot;return 'NUMBER';&quot;]]
+});
+lexer.setInput(&quot;42&quot;);
+const token: unknown = lexer.lex();
+</code></pre>
+<p>The function can also be called without <code>new</code>, and <code>RegExpLexer.Grammar</code>
+describes grammar objects. For Node projects, use <code>module: &quot;NodeNext&quot;</code> and
+<code>moduleResolution: &quot;NodeNext&quot;</code>; the package is also tested with bundler
+resolution.</p>
+<p>To run the TypeScript consumer checks separately, use <code>npm run test:types</code>.
+For runnable package and generated-lexer examples, see
+<a href="examples/ts/README.md"><code>examples/ts</code></a>.</p>
+<h3>Declarations for generated lexers</h3>
+<p>For these examples, create a file named <code>lexer.l</code>:</p>
+<pre class="prettyprint source lang-flex"><code>%%
+[0-9]+    return 'NUMBER';
+\s+       /* skip whitespace */
+&lt;&lt;EOF>>   return 'EOF';
+</code></pre>
+<p>Pass <code>--types</code> to generate a standalone declaration alongside an ESM lexer:</p>
+<pre class="prettyprint source lang-sh"><code>npx jison-lex lexer.l -t esm -o lexer.mjs --types
+# Produces lexer.mjs and lexer.d.mts
+</code></pre>
+<p>For example, use it from <code>use-esm.mts</code>:</p>
+<pre class="prettyprint source lang-ts"><code>import { lexer, lex } from &quot;./lexer.mjs&quot;;
+
+lexer.setInput(&quot;42&quot;);
+const token = lex(); // unknown
+if (token === &quot;NUMBER&quot;) console.log(lexer.yytext);
+</code></pre>
+<p>Alternatively, generate CommonJS and its declaration:</p>
+<pre class="prettyprint source lang-sh"><code>npx jison-lex lexer.l -t commonjs -o lexer.cjs --types
+# Produces lexer.cjs and lexer.d.cts
+</code></pre>
+<p>Use it from <code>use-commonjs.cts</code>:</p>
+<pre class="prettyprint source lang-ts"><code>import { lexer, lex } from &quot;./lexer.cjs&quot;;
+
+lexer.setInput(&quot;42&quot;);
+const token = lex(); // unknown
+if (token === &quot;NUMBER&quot;) console.log(lexer.yytext);
+</code></pre>
+<p>Compile and run either example in a project with TypeScript installed:</p>
+<pre class="prettyprint source lang-sh"><code>npx tsc --module NodeNext --moduleResolution NodeNext --target ES2022 use-esm.mts use-commonjs.cts
+node use-esm.mjs
+node use-commonjs.cjs
+</code></pre>
+<p>Each prints <code>42</code>. The generated declarations are standalone: compiling and
+running these generated lexers does not require <code>jison-lex</code> to remain
+installed in the consuming project.</p>
+<p><code>--types</code> requires <code>-o</code>, including when the grammar is read from stdin. In
+that case both files are written to disk:</p>
+<pre class="prettyprint source lang-sh"><code>cat lexer.l | npx jison-lex -t esm -o lexer.mjs --types
+</code></pre>
+<p>Without <code>--types</code>, existing output behavior is unchanged. AMD and IIFE
+declarations are not supported.</p>
+<p>The output extension must match the selected module format: <code>.mjs</code> for ESM,
+<code>.cjs</code> for CommonJS, or <code>.js</code> with a matching nearest <code>package.json</code> <code>type</code>
+(<code>module</code> for ESM, <code>commonjs</code> or absent for CommonJS):</p>
+<table>
+<thead>
+<tr>
+<th>JavaScript output</th>
+<th>Declaration</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>lexer.mjs</code></td>
+<td><code>lexer.d.mts</code></td>
+</tr>
+<tr>
+<td><code>lexer.cjs</code></td>
+<td><code>lexer.d.cts</code></td>
+</tr>
+<tr>
+<td><code>lexer.js</code></td>
+<td><code>lexer.d.ts</code></td>
+</tr>
+</tbody>
+</table>
+<p>Incompatible formats, invalid module names and unsupported extensions produce
+an error instead of writing the files. Select the format with <code>-t</code>: the
+extension alone does not select it.</p>
+<p>The generated declarations export the same lexer and <code>lex</code> names as the
+JavaScript. CommonJS uses <code>lexer</code>; ESM uses the actual <code>moduleName</code> (by default
+the output filename). Additional properties or exports introduced by
+<code>moduleInclude</code> cannot be inferred.</p>
+<h3>Token and context types</h3>
+<p>Semantic actions are arbitrary JavaScript and are not analyzed. Consequently,
+<code>lex()</code> on a generated lexer returns <code>unknown</code>, rather than an inferred token
+union. If you know the contract of your actions, you can assert a more specific
+type and use the lexer's method:</p>
+<pre class="prettyprint source lang-ts"><code>import { lexer } from &quot;./lexer.mjs&quot;;
+import type { LexerCore } from &quot;./lexer.mjs&quot;;
+
+const typed = lexer as LexerCore&lt;&quot;NUMBER&quot; | &quot;EOF&quot;>;
+typed.setInput(&quot;42&quot;);
+const token = typed.lex(); // &quot;NUMBER&quot; | &quot;EOF&quot; | number
+</code></pre>
+<p>The number includes the built-in EOF value. The assertion is the caller's
+responsibility and does not check the actions at runtime; it does not change
+the type of the separately exported <code>lex</code> function. A second generic parameter
+can describe <code>yy</code>, for example <code>LexerCore&lt;&quot;NUMBER&quot;, { count: number }&gt;</code>.
+<code>next()</code> may also return <code>false</code> for a rule that skips input or <code>undefined</code>
+when an error is delegated.</p>
+<p>The same limitation applies to the package API's optional token and <code>yy</code>
+generics. Without a token type, <code>lex()</code> returns <code>unknown</code>. State fields such
+as <code>yytext</code> and <code>yylloc</code> are optional because they are initialized by
+<code>setInput</code>; <code>yy</code> is partial and, by default, is absent on a generated lexer
+until input is initialized.</p>
+<h3>Generating declarations from the API</h3>
+<p>The API also returns declarations as a string without changing <code>generate()</code>:</p>
+<pre class="prettyprint source lang-js"><code>const RegExpLexer = require(&quot;@ull-esit-pl/jison-lex&quot;);
+const grammar = {
+  rules: [[&quot;x&quot;, &quot;return 'X';&quot;]],
+  options: { moduleType: &quot;esm&quot;, moduleName: &quot;lexer&quot; }
+};
+const types = RegExpLexer.generateTypes(grammar);
+const javascript = RegExpLexer.generate(grammar);
+</code></pre>
+<p>An instance provides <code>lexer.generateTypes()</code>. Both forms accept an optional
+module format (<code>&quot;commonjs&quot;</code>, <code>&quot;es6&quot;</code>, or <code>&quot;esm&quot;</code>) as the last argument,
+which is useful when generating a specific format directly:
+<code>lexer.generateTypes(&quot;esm&quot;)</code> for <code>lexer.generateESModule()</code>. The caller must
+ensure the selected format matches the generated JavaScript.</p>
 <h2>Author</h2>
 <p><a href="https://github.com/zaach">Zach Carter</a> <a href="mailto:hi@znc.dev">hi@znc.dev</a></p>
 <h3>Contributors</h3>
+<p>Casiano Rodríguez León (2026-).</p>
+<p>See details at</p>
 <ul>
-<li>Casiano Rodríguez León (2026).</li>
-</ul>
-<h2>Changelog</h2>
-<ul>
-<li>This version fixes a bug with the <code>--t --module-type</code> option and uses <code>commander</code> instead of <code>nomnom</code> for the command line interface.</li>
-<li>It also changes the way the function <code>lex</code> is exported.</li>
+<li>https://github.com/ULL-ESIT-PL/jison-lex/graphs/contributors?all=1</li>
+<li>https://github.com/zaach/jison-lex/graphs/contributors?all=1</li>
+<li>https://github.com/ULL-ESIT-PL/jison-lex/blame/master/index.js</li>
 </ul>
 <h2>Development</h2>
 <h3>Running Tests</h3>
@@ -387,15 +636,11 @@ const token = lexer.lex();
 <pre class="prettyprint source lang-bash"><code>npm run docs:serve
 </code></pre>
 <p>Then open <code>http://localhost:8080/docs</code> in your browser.</p>
-<p><strong>📖 Online Documentation:</strong> Documentation is automatically deployed to GitHub Pages on every push to <code>master</code>/<code>main</code> branch. View it at: <strong><a href="https://ull-esit-pl.github.io/jison-lex/">https://ull-esit-pl.github.io/jison-lex/</a></strong></p>
-<h3>Available npm Scripts</h3>
-<pre class="prettyprint source lang-bash"><code>npm test              # Run test suite
-npm run docs          # Generate JSDoc HTML documentation
-npm run docs:serve    # Serve docs on http://localhost:8080
-npm run grammar       # Regenerate parser grammar (examples/parser.js)
-npm run clean         # Remove generated files (examples/example.js, examples/parser.js)
-npm run pub           # Publish to registry (requires .env configuration)
-</code></pre>
+<h3>See also</h3>
+<ul>
+<li>See <a href="DEVELOPMENT.md">DEVELOPMENT.md</a> for instructions on how to publish the package and test it during development.</li>
+<li>Folder <a href="developers">developers</a></li>
+</ul>
 <h2>license</h2>
 <p>MIT</p></article>
     </section>
@@ -408,13 +653,13 @@ npm run pub           # Publish to registry (requires .env configuration)
 </div>
 
 <nav>
-    <h2><a href="index.html">Home</a></h2><h3>Classes</h3><ul><li><a href="RegExpLexer.html">RegExpLexer</a></li></ul><h3>Global</h3><ul><li><a href="global.html#buildActions">buildActions</a></li><li><a href="global.html#generate">generate</a></li><li><a href="global.html#generateAMDModule">generateAMDModule</a></li><li><a href="global.html#generateCommonJSModule">generateCommonJSModule</a></li><li><a href="global.html#generateESModule">generateESModule</a></li><li><a href="global.html#generateFromOpts">generateFromOpts</a></li><li><a href="global.html#generateModule">generateModule</a></li><li><a href="global.html#generateModuleBody">generateModuleBody</a></li><li><a href="global.html#prepareMacros">prepareMacros</a></li><li><a href="global.html#prepareRules">prepareRules</a></li><li><a href="global.html#prepareStartConditions">prepareStartConditions</a></li><li><a href="global.html#processGrammar">processGrammar</a></li></ul>
+    <h2><a href="index.html">Home</a></h2><h3>Classes</h3><ul><li><a href="RegExpLexer.html">RegExpLexer</a></li></ul><h3>Global</h3><ul><li><a href="global.html#buildActions">buildActions</a></li><li><a href="global.html#generate">generate</a></li><li><a href="global.html#generateAMDModule">generateAMDModule</a></li><li><a href="global.html#generateCommonJSModule">generateCommonJSModule</a></li><li><a href="global.html#generateESModule">generateESModule</a></li><li><a href="global.html#generateFromOpts">generateFromOpts</a></li><li><a href="global.html#generateModule">generateModule</a></li><li><a href="global.html#generateModuleBody">generateModuleBody</a></li><li><a href="global.html#generateTypes">generateTypes</a></li><li><a href="global.html#prepareMacros">prepareMacros</a></li><li><a href="global.html#prepareRules">prepareRules</a></li><li><a href="global.html#prepareStartConditions">prepareStartConditions</a></li><li><a href="global.html#processGrammar">processGrammar</a></li></ul>
 </nav>
 
 <br class="clear">
 
 <footer>
-    Documentation generated by <a href="https://github.com/jsdoc/jsdoc">JSDoc 4.0.5</a> on Fri Nov 27 2026 12:18:24 GMT+0000 (Western European Standard Time)
+    Documentation generated by <a href="https://github.com/jsdoc/jsdoc">JSDoc 4.0.5</a> on Tue Dec 22 2026 10:10:52 GMT+0000 (Western European Standard Time)
 </footer>
 
 <script> prettyPrint(); </script>
