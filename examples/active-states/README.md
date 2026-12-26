@@ -1,5 +1,7 @@
 # State management in jison-lex
 
+## Using the example
+
 The example [action-example.l](action-example.l) illustrates the use of active states in a lexer.
 
 It recognizes identifiers, string literals, and comments. 
@@ -33,4 +35,37 @@ It recognizes identifiers, string literals, and comments.
     Token: STRING_TEXT, Match: string literal, Matched: abc "string literal, _input:  /* comment */
     Leaving: STRING
     ```
+## Start Conditions
 
+The code of [action-example.l](action-example.l) illustrates the use of start conditions in a lexer:
+
+```js
+%x STRING COMMENT
+
+%%
+
+'"'                     { 
+                            this.begin('STRING'); 
+                            console.log("Current stack:", this.conditionStack); // ['INITIAL', 'STRING']
+                        }
+
+<STRING>'"'             { 
+                            console.log("Leaving:", this.topState()); // 'STRING'
+                            this.popState(); 
+                        }
+
+<STRING>[^"\\]+         { return 'STRING'; }
+
+"/*"                    { this.begin('COMMENT'); }
+<COMMENT>"*/"           { this.popState(); }
+<COMMENT>.|\n           { /* ignore */ }
+
+\s+                     { /* ignore whitespace */ }
+[a-zA-Z]+               { 
+                            // Check whether we are in the initial state
+                            //if (this.topState() === 'INITIAL') {
+                                return 'ID';
+                            //}
+                        }
+<<EOF>>                 { return 'EOF'; }
+```
